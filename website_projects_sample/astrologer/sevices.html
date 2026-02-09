@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services - Nishee Jyotish & Tantra Vidya Kendra</title>
+<link rel="icon" href="icon.jpg" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins','Tiro Devanagari Hindi',sans-serif;
+  background-color:#fffaf0;
+  background-image:url('bg.jpg');
+  background-size:cover;
+  background-attachment:fixed;
+  color:#fefefe;
+  overflow-x:hidden;
+}
+
+/* COLORS */
+:root{
+  --saffron:#FF9933;
+  --deep-saffron:#D2691E;
+  --sacred-red:#C41E3A;
+  --sacred-yellow:#FFC72C;
+  --sandalwood:#F4E4C1;
+  --dark-bg:#2C1810;
+  --light-bg:rgba(44,24,16,0.85);
+}
+
+/* NAVIGATION */
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  background:linear-gradient(90deg,var(--saffron),var(--deep-saffron));
+  padding:15px 50px;
+  display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+  z-index:1000;
+}
+.logo{
+  font-size:28px;font-weight:700;color:#fff;
+  display:flex;align-items:center;gap:10px;
+}
+.logo span:first-child{
+  font-size:34px;animation:glow 2s infinite;
+}
+@keyframes glow{
+  0%,100%{text-shadow:0 0 8px #fff;}
+  50%{text-shadow:0 0 20px var(--sacred-yellow);}
+}
+.nav-links a{
+  color:#fff;text-decoration:none;
+  margin:0 15px;font-weight:600;transition:.3s;
+}
+.nav-links a:hover{color:var(--sacred-yellow);}
+
+/* HEADER */
+.header-section{
+  height:70vh;
+  background:rgba(44,24,16,0.75);
+  backdrop-filter:blur(3px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding-top:80px;
+}
+.header-section h1{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:3.2rem;color:var(--saffron);
+  text-shadow:0 0 25px rgba(255,153,51,0.8);
+  margin-bottom:10px;
+}
+.header-section p{
+  color:var(--sandalwood);
+  max-width:700px;
+  line-height:1.7;
+  font-style:italic;
+}
+
+/* SERVICES SECTION */
+.services{
+  background:var(--light-bg);
+  padding:100px 40px;
+  display:flex;
+  flex-direction:column;
+  gap:100px;
+}
+.service{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:50px;
+  animation:fadeIn 1.8s ease;
+}
+.service img{
+  width:360px;
+  height:440px;
+  border:5px solid var(--saffron);
+  border-radius:20px;
+  object-fit:cover;
+  box-shadow:0 10px 40px rgba(255,153,51,0.4);
+  transition:.4s;
+}
+.service img:hover{
+  transform:scale(1.05);
+  box-shadow:0 12px 50px rgba(255,153,51,0.6);
+}
+.service-content{
+  max-width:650px;
+}
+.service-content h2{
+  color:var(--saffron);
+  font-size:2rem;
+  margin-bottom:10px;
+}
+.service-content p{
+  color:var(--sandalwood);
+  line-height:1.8;
+  margin-bottom:10px;
+  text-align:justify;
+}
+.service-content h3{
+  color:var(--sacred-yellow);
+  margin-top:15px;
+  font-size:1.2rem;
+}
+.service:nth-child(even){
+  flex-direction:row-reverse;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* FOOTER (same as about page) */
+footer{
+  background: linear-gradient(135deg, #D2691E, #2C1810);
+  color: #F4E4C1;
+  font-family: 'Poppins', sans-serif;
+  padding: 40px 20px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.footer-diyas .diya{
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: url('diya.png') no-repeat center/contain;
+  animation:floatDiyas 6s ease-in-out infinite;
+  opacity: 0.8;
+}
+.footer-diyas .diya:nth-child(1){top:10%; left:5%; animation-delay:0s;}
+.footer-diyas .diya:nth-child(2){top:20%; right:10%; animation-delay:2s;}
+.footer-diyas .diya:nth-child(3){bottom:15%; left:15%; animation-delay:4s;}
+.footer-diyas .diya:nth-child(4){bottom:10%; right:5%; animation-delay:1s;}
+@keyframes floatDiyas{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-10px) scale(1.1);}
+}
+.footer-wrapper{
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+.footer-content{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+.footer-about h3, .footer-links h3, .footer-social h3{
+  color:#FF9933;
+  margin-bottom:10px;
+  font-size:1.3rem;
+}
+.footer-about p, .footer-links ul li a, .footer-bottom p{
+  color:#F4E4C1;
+  font-size:0.95rem;
+}
+.footer-links ul{list-style:none;}
+.footer-links ul li{margin:8px 0;}
+.footer-links ul li a{text-decoration:none;transition:.3s;}
+.footer-links ul li a:hover{color:#FFC72C;}
+.footer-social .social-icons{
+  display:flex;gap:12px;margin-bottom:15px;
+}
+.footer-social .social-icons a{
+  display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;
+  background:#FF9933;color:#fff;
+  border-radius:50%;font-size:18px;transition:.3s;
+}
+.footer-social .social-icons a:hover{
+  transform:scale(1.2);
+  background:#FFC72C;
+  color:#2C1810;
+}
+.footer-bottom{
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.2);
+  padding-top:15px;
+  font-size:0.85rem;
+}
+@media(max-width:768px){
+  .service{flex-direction:column;}
+  .footer-content{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo"><span>ॐ</span> Nishee</div>
+    <div class="nav-links">
+        <a href="astrology_website.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="sevices.html">Services</a>
+        <a href="book.html">Books</a>
+        <a href="pooja.html">Pooja</a>
+        <a href="contact.html">Contact</a>
+        
+    </div>
+</nav>
+<style>
+/* ---------- SCROLL & WHATSAPP BUTTON ---------- */
+#scrollTopBtn, #whatsappBtn {display:flex;align-items:center;justify-content:center;transition:.3s;}
+#scrollTopBtn:hover, #whatsappBtn:hover{transform:scale(1.1);}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+    nav{flex-direction:column;padding:10px 20px;}
+    .nav-links{margin-top:10px;}
+    section{padding:80px 20px;}
+    .about{flex-direction:column;}
+    .about img{width:250px;height:350px;}
+    .about-text{text-align:center;}
+    .about-buttons{justify-content:center;}
+}
+</style>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTopBtn" title="Go to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/8923606739" target="_blank" id="whatsappBtn" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+
+<style>
+    /* Scroll to Top Button */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 40px;
+    right: 30px;
+    z-index: 999;
+    background: var(--saffron);
+    color: #fff;
+    border: none;
+    outline: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: none;
+    transition: 0.3s;
+}
+#scrollTopBtn:hover {
+    background: var(--sacred-red);
+    transform: scale(1.1);
+}
+
+/* WhatsApp Floating Button */
+#whatsappBtn {
+    position: fixed;
+    bottom: 110px;
+    right: 30px;
+    z-index: 999;
+    background: #25D366;
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+#whatsappBtn:hover {
+    background: #1ebe57;
+    transform: scale(1.1);
+}
+
+</style>
+
+<script>
+    // Scroll-to-top button
+const scrollBtn = document.getElementById("scrollTopBtn");
+window.addEventListener('scroll', () => {
+    scrollBtn.style.display = (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) ? "flex" : "none";
+});
+scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+</script>
+<!-- HEADER -->
+<section class="header-section">
+  <h1>Our Spiritual Services</h1>
+  <p>Guiding your journey through astrology, tantra, and healing — with the ancient wisdom that transforms your destiny.</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+
+    <div class="service">
+  <img src="life.jpg" alt="Life Living Guidance">
+  <div class="service-content">
+    <h2>Life Living Guidance – Art of Conscious Living</h2>
+    <p>Life is not a race to win, but a journey to understand. Through the sacred principles of astrology, meditation, and tantra, we guide you to live with awareness, gratitude, and self-mastery. Every challenge becomes a lesson, every day an offering.</p>
+    <h3>How We Help You Grow</h3>
+    <p>Our sessions are designed to awaken your inner strength and bring balance between your mind, body, and spirit.  
+    We help you see life not as a struggle, but as a divine experience — teaching you how to think positively, heal emotionally, and live peacefully with purpose and wisdom.</p>
+  </div>
+</div>
+
+
+  <div class="service">
+    <img src="traot_card.webp" alt="Tarot Reading">
+    <div class="service-content">
+      <h2>Tarot Card Reading</h2>
+      <p>Unlock divine insights through tarot cards that speak to your subconscious and guide you through unseen energies.</p>
+      <h3>How We Solve Your Problem</h3>
+      <p>By understanding your questions deeply, we reveal the path ahead with clarity, empowering your choices and emotions.</p>
+    </div>
+  </div>
+
+<div class="service">
+  <img src="Depression.jpeg" alt="Relax at Depression">
+  <div class="service-content">
+    <h2>Relax at Depression – Healing the Mind and Soul</h2>
+    <p>When darkness feels endless and silence too heavy, remember — the light is never gone, only hidden within you. Through ancient wisdom, guided meditation, and spiritual energy balance, we help you rediscover peace and purpose beyond pain.</p>
+    <h3>How We Guide You</h3>
+    <p>We teach you the art of inner stillness — to breathe, to release, and to reconnect with your divine self.  
+    Depression is not your identity, it is a passing shadow.  
+    With calm guidance, self-reflection, and spiritual practices, we help you turn your suffering into strength and your silence into serenity.</p>
+  </div>
+</div>
+
+  <div class="service">
+    <img src="palm_reading.jpg" alt="Palm Reading">
+    <div class="service-content">
+      <h2>Palm Reading</h2>
+      <p>Your palms tell the story of your soul — every line a message from the divine. We decode your destiny and strengths.</p>
+      <h3>How We Solve Your Problem</h3>
+      <p>By studying the mounts and lines, we uncover hidden patterns and give you solutions to overcome upcoming challenges.</p>
+    </div>
+  </div>
+
+<div class="service">
+  <img src="call.jpg" alt="Call at Any Situation">
+  <div class="service-content">
+    <h2>Call at Any Situation – When You Feel Tired or Uncomfortable</h2>
+    <p>There are moments when life feels heavy, and the world too loud to bear. In such times, you don’t need to fight alone — just reach out. A single call can reconnect you to peace, understanding, and divine strength.</p>
+    <h3>How We Help You Find Calm</h3>
+    <p>We listen with compassion and guide with wisdom. Whether you feel anxious, confused, or simply lost, our words become light — helping you breathe freely again.  
+    Through empathy, spiritual counseling, and mindful conversation, we remind you that your soul is never alone. Peace is always just a call away.</p>
+  </div>
+</div>
+
+
+  <div class="service">
+    <img src="astrology.jpg" alt="Astrology">
+    <div class="service-content">
+      <h2>Vedic Astrology Consultation</h2>
+      <p>Explore how the stars shape your destiny. Our Vedic astrology sessions align your energy with the cosmic rhythm.</p>
+      <h3>How We Solve Your Problem</h3>
+      <p>Through Kundli and planetary analysis, we offer personalized remedies, gemstone guidance, and mantras for peace and growth.</p>
+    </div>
+  </div>
+
+  <div class="service">
+    <img src="tantra.jpg" alt="Tantra Healing">
+    <div class="service-content">
+      <h2>Tantra & Energy Healing</h2>
+      <p>Restore your energy, awaken inner power, and clear negative vibrations through sacred tantra rituals and healing.</p>
+      <h3>How We Solve Your Problem</h3>
+      <p>Our ancient tantra-based energy balancing removes karmic blockages, recharges your aura, and restores inner peace.</p>
+    </div>
+  </div>
+<div class="service">
+  <img src="me2.jpg" alt="Fix an Appointment">
+  <div class="service-content">
+    <h2>Fix an Appointment – Guidance When You Feel Tired or Uncomfortable</h2>
+    <p>Life can sometimes feel overwhelming. Schedule a personal session to reconnect with your inner calm and strength.</p>
+
+    <h3>How We Help You Find Calm</h3>
+    <p>Through empathetic listening, spiritual counseling, and personalized guidance, we help you overcome stress, confusion, or discomfort. Every session is a step towards understanding yourself and aligning with positive energy.</p>
+
+    <!-- Direct Call Button -->
+    <a href="tel:+918923606739" class="appointment-btn" onclick="window.location.href='tel:+918923606739'">📞 Call to Fix Appointment</a>
+  </div>
+</div>
+
+<style>
+.appointment-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 30px;
+  background: linear-gradient(90deg, #FF9933, #D2691E);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 35px;
+  text-decoration: none;
+  box-shadow: 0 5px 20px rgba(255,153,51,0.6);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.appointment-btn:hover {
+  background: linear-gradient(90deg, #FFC72C, #FF9933);
+  color: #2C1810;
+  box-shadow: 0 8px 30px rgba(255,204,102,0.8);
+  transform: scale(1.08);
+}
+</style>
+
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-wrapper">
+    <div class="footer-diyas">
+      <div class="diya"></div><div class="diya"></div><div class="diya"></div><div class="diya"></div>
+    </div>
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>About Nishee</h3>
+        <p>At Nishee Jyotish & Tantra Vidya Kendra, under the guidance of Astrologer Nishkarsh Sharma, <br>the mission goes beyond astrology—it is a journey of awakening, healing, and transformation.<br> Rooted in ancient Indian wisdom yet aligned with modern understanding, Nishee serves<br> as a sanctuary for those seeking clarity, balance, and spiritual growth. Guided by<br> truth, compassion, and divine purpose, it continues to inspire every soul to rediscover <br>inner strength and walk the path of light with confidence and harmony.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="astrology_website.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="index.html#books">Books</a></li>
+          <li><a href="index.html#pooja">Pooja</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h3>Stay Connected</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/nishee001/"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/8923606739"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Nishee Jyotish & Tantra Vidya Kendra | All Rights Reserved</p>
+      <p>Developed by <a href="https://techxbharat.rf.gd/" style="color:#FFC72C;text-decoration:none;">TechXBharat</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

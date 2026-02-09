@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog | TechXBharat</title>
+  <meta name="author" content="TechXBharat" />
+  <link rel="icon" href="E:\me\TechXBharat\images\TechXBharat.png" type="image/x-icon">
+  <meta name="description" content="Read the latest insights on digital transformation, technology trends, and business growth strategies from TechXBharat." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#0f172a;           /* slate-900 */
+      --muted:#475569;         /* slate-600 */
+      --border:#e2e8f0;        /* slate-200 */
+      --soft:#f8fafc;          /* slate-50 */
+      --brand:#f97316;         /* orange-500 */
+      --brand-dark:#ea580c;    /* orange-600 */
+      --brand-ghost:#fff3e9;   /* light orange */
+      --card:#ffffff;
+      --radius:18px;
+      --shadow:0 12px 30px rgba(2,8,23,.08);
+      --shadow-lg:0 30px 60px rgba(2,8,23,.10);
+      --container:1160px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg);}
+    img{max-width:100%; display:block}
+    a{text-decoration:none; color:inherit}
+    .container{width:min(var(--container), 92vw); margin-inline:auto}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(8px); background:rgba(255,255,255,.7); border-bottom:1px solid var(--border); z-index:40}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+
+    .brand-name{font-family:"Space Grotesk", Inter, sans-serif; font-weight:700; letter-spacing:.2px}
+    .nav-links{display:flex; gap:22px; align-items:center}
+    .nav-links a{color:var(--muted); font-weight:600}
+    .nav-links a.active, .nav-links a:hover{color:var(--brand)}
+    .nav-cta{padding:10px 16px; border-radius:12px; background:var(--brand); color:rgb(255, 255, 255); font-weight:700; box-shadow:var(--shadow)}
+    .nav-cta:hover{background:var(--brand-dark)}
+    .menu-btn{display:none; border:1px solid var(--border); padding:10px 12px; border-radius:10px; background:white}
+
+    /* Mobile menu */
+    .mobile{display:none; border-top:1px solid var(--border);}
+    .mobile a{display:block; padding:14px 4px; color:var(--muted); font-weight:600}
+    .mobile a:hover{color:var(--brand)}
+
+    /* Page Header */
+    .page-header{padding:80px 0 40px; text-align:center; background:var(--soft); border-bottom:1px solid var(--border)}
+    .page-header h1{font-family:"Space Grotesk", Inter, sans-serif; font-size:42px; margin:0 0 12px}
+    .breadcrumb{display:flex; justify-content:center; gap:8px; color:var(--muted); font-size:14px}
+    .breadcrumb a:hover{color:var(--brand)}
+
+    /* Blog Layout */
+    .section{padding:64px 0}
+    .blog-container{display:grid; grid-template-columns: 2fr 1fr; gap:40px}
+    .section h2{font-family:"Space Grotesk", Inter, sans-serif; font-size:34px; margin:0 0 10px}
+    .sub{color:var(--muted); margin-bottom:26px; line-height:1.6}
+
+    /* Blog Posts */
+    .blog-card{background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:32px; box-shadow:var(--shadow); transition:transform .15s ease}
+    .blog-card:hover{transform:translateY(-4px)}
+    .blog-img{height:220px; overflow:hidden}
+    .blog-img img{width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
+    .blog-card:hover .blog-img img{transform:scale(1.05)}
+    .blog-content{padding:24px}
+    .blog-meta{display:flex; gap:16px; color:var(--muted); font-size:14px; margin-bottom:12px}
+    .blog-tag{display:inline-block; padding:4px 10px; background:var(--brand-ghost); color:var(--brand); border-radius:20px; font-size:12px; font-weight:600; margin-bottom:12px}
+    .blog-title{font-family:"Space Grotesk", Inter, sans-serif; font-size:22px; margin:0 0 12px; line-height:1.3}
+    .blog-excerpt{color:var(--muted); margin-bottom:16px; line-height:1.6}
+    .blog-link{color:var(--brand); font-weight:600; display:inline-flex; align-items:center; gap:6px}
+    .blog-link:hover{color:var(--brand-dark)}
+
+    /* Sidebar */
+    .sidebar-widget{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:32px; box-shadow:var(--shadow)}
+    .sidebar-title{font-family:"Space Grotesk", Inter, sans-serif; font-size:20px; margin:0 0 18px; padding-bottom:12px; border-bottom:1px solid var(--border)}
+    .search-form{display:flex; margin-bottom:24px}
+    .search-input{flex:1; padding:12px 16px; border:1px solid var(--border); border-radius:12px 0 0 12px; font-family:inherit}
+    .search-btn{padding:12px 16px; background:var(--brand); color:white; border:none; border-radius:0 12px 12px 0; cursor:pointer}
+    .categories-list, .recent-list{list-style:none; padding:0; margin:0}
+    .categories-list li, .recent-list li{margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border)}
+    .categories-list li:last-child, .recent-list li:last-child{margin-bottom:0; padding-bottom:0; border-bottom:none}
+    .categories-list a, .recent-list a{display:flex; justify-content:space-between; color:var(--muted)}
+    .categories-list a:hover, .recent-list a:hover{color:var(--brand)}
+    .categories-list span{background:var(--soft); padding:2px 8px; border-radius:10px; font-size:12px}
+    .recent-post{display:flex; gap:12px}
+    .recent-img{width:60px; height:60px; border-radius:8px; overflow:hidden}
+    .recent-img img{width:100%; height:100%; object-fit:cover}
+    .recent-content{flex:1}
+    .recent-title{font-weight:600; font-size:14px; margin:0 0 4px; line-height:1.4}
+    .recent-date{color:var(--muted); font-size:12px}
+    .tags-cloud{display:flex; flex-wrap:wrap; gap:8px}
+    .tag{display:inline-block; padding:6px 12px; background:var(--soft); color:var(--muted); border-radius:20px; font-size:12px; transition:all .2s ease}
+    .tag:hover{background:var(--brand); color:white}
+
+    /* Pagination */
+    .pagination{display:flex; justify-content:center; gap:8px; margin-top:40px}
+    .page-link{width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--border); border-radius:10px; font-weight:600}
+    .page-link:hover{background:var(--brand); color:white; border-color:var(--brand)}
+    .page-link.active{background:var(--brand); color:white; border-color:var(--brand)}
+
+    /* Newsletter */
+    .newsletter{background:var(--brand-ghost); border:1px solid var(--border); border-radius:16px; padding:32px; text-align:center; margin-top:40px}
+    .newsletter-title{font-family:"Space Grotesk", Inter, sans-serif; font-size:24px; margin:0 0 12px}
+    .newsletter-form{display:flex; max-width:400px; margin:20px auto 0}
+    .newsletter-input{flex:1; padding:12px 16px; border:1px solid var(--border); border-radius:12px 0 0 12px; font-family:inherit}
+    .newsletter-btn{padding:12px 20px; background:var(--brand); color:white; border:none; border-radius:0 12px 12px 0; cursor:pointer; font-weight:600}
+
+    /* Footer */
+    footer{padding:40px 0 20px; background:#fff; border-top:1px solid var(--border)}
+    .foot-grid{display:grid; grid-template-columns: 1.1fr .9fr .9fr .9fr; gap:18px}
+    footer h4{margin:0 0 10px}
+    footer a{color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .blog-container{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none}
+      .menu-btn{display:inline-grid}
+      .foot-grid{grid-template-columns: 1fr}
+      .newsletter-form{flex-direction:column; gap:12px}
+      .newsletter-input, .newsletter-btn, .search-input, .search-btn{border-radius:12px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:70px; height:70px"/>
+        </div>
+        <div class="brand-name">TechXBharat</div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About us</a>
+        <a href="service.html">Services</a>
+        <a href="contactus.html">Contact us</a>
+        <a class="active" href="blog.html">Blog</a>
+        <a class="nav-cta" href="signup.html">Sign up</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open Menu">☰</button>
+    </div>
+    <div class="container mobile" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About us</a>
+      <a href="service.html">Services</a>
+      <a href="contactus.html">Contact us</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cta" style="display:inline-block; margin:8px 0 14px" href="signup.html">Sign up</a>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Blog</span>
+      </div>
+      <h1>TechXBharat <span style="color:var(--brand)">Blog</span></h1>
+      <p class="sub">Insights, trends, and strategies for digital transformation</p>
+    </div>
+  </section>
+
+  <!-- Blog Content -->
+  <section class="section">
+    <div class="container blog-container">
+      <main class="blog-main">
+        <!-- Featured Post -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Digital Transformation">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Digital Transformation</span>
+            <h2 class="blog-title">How Digital India is Transforming Businesses in 2023</h2>
+            <div class="blog-meta">
+              <span>June 15, 2023</span>
+              <span>By Bhupesh Giri</span>
+              <span>8 min read</span>
+            </div>
+            <p class="blog-excerpt">Discover how the Digital India initiative is creating new opportunities for businesses to grow, innovate, and reach wider audiences through technology adoption and digital solutions.</p>
+            <a href="#" class="blog-link">Read more →</a>
+          </div>
+        </article>
+
+        <!-- Post 1 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Web Development">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Web Development</span>
+            <h2 class="blog-title">Top 5 Web Development Trends Shaping 2023</h2>
+            <div class="blog-meta">
+              <span>June 10, 2023</span>
+              <span>By Tech Team</span>
+              <span>6 min read</span>
+            </div>
+            <p class="blog-excerpt">From AI-powered interfaces to serverless architecture, explore the web development trends that are defining 2023 and how they can benefit your business.</p>
+            <a href="#" class="blog-link">Read more →</a>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="https://irepute.in/blog/wp-content/uploads/2023/02/7155205.jpg" alt="SEO">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">SEO</span>
+            <h2 class="blog-title">SEO Strategies for Indian Markets: Localizing for Success</h2>
+            <div class="blog-meta">
+              <span>June 5, 2023</span>
+              <span>By Marketing Team</span>
+              <span>10 min read</span>
+            </div>
+            <p class="blog-excerpt">Learn how to optimize your website for Indian audiences with localized SEO strategies that account for regional languages, search behaviors, and cultural nuances.</p>
+            <a href="#" class="blog-link">Read more →</a>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="UI/UX Design">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">UI/UX Design</span>
+            <h2 class="blog-title">Creating User-Centric Designs for Bharat Users</h2>
+            <div class="blog-meta">
+              <span>May 28, 2023</span>
+              <span>By Design Team</span>
+              <span>7 min read</span>
+            </div>
+            <p class="blog-excerpt">Understanding the unique needs and preferences of Indian users is key to creating digital products that resonate. Discover our approach to Bharat-first design.</p>
+            <a href="#" class="blog-link">Read more →</a>
+          </div>
+        </article>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <a href="#" class="page-link active">1</a>
+          <a href="#" class="page-link">2</a>
+          <a href="#" class="page-link">3</a>
+          <a href="#" class="page-link">→</a>
+        </div>
+      </main>
+
+      <aside class="blog-sidebar">
+        <!-- Search Widget -->
+        <div class="sidebar-widget">
+          <h3 class="sidebar-title">Search</h3>
+          <form class="search-form">
+            <input type="text" placeholder="Search articles..." class="search-input">
+            <button type="submit" class="search-btn">🔍</button>
+          </form>
+        </div>
+
+        <!-- Categories Widget -->
+        <div class="sidebar-widget">
+          <h3 class="sidebar-title">Categories</h3>
+          <ul class="categories-list">
+            <li><a href="#">Digital Transformation <span>12</span></a></li>
+            <li><a href="#">Web Development <span>8</span></a></li>
+            <li><a href="#">SEO & Content <span>15</span></a></li>
+            <li><a href="#">UI/UX Design <span>7</span></a></li>
+            <li><a href="#">Business Growth <span>9</span></a></li>
+            <li><a href="#">Technology Trends <span>11</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Recent Posts Widget -->
+        <div class="sidebar-widget">
+          <h3 class="sidebar-title">Recent Posts</h3>
+          <ul class="recent-list">
+            <li>
+              <a href="#">
+                <div class="recent-post">
+                  <div class="recent-img">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Recent post">
+                  </div>
+                  <div class="recent-content">
+                    <div class="recent-title">How Digital India is Transforming Businesses</div>
+                    <div class="recent-date">Jun 15, 2023</div>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <div class="recent-post">
+                  <div class="recent-img">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Recent post">
+                  </div>
+                  <div class="recent-content">
+                    <div class="recent-title">Top 5 Web Development Trends 2023</div>
+                    <div class="recent-date">Jun 10, 2023</div>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <div class="recent-post">
+                  <div class="recent-img">
+                    <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8f5a07a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Recent post">
+                  </div>
+                  <div class="recent-content">
+                    <div class="recent-title">SEO Strategies for Indian Markets</div>
+                    <div class="recent-date">Jun 5, 2023</div>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tags Widget -->
+        <div class="sidebar-widget">
+          <h3 class="sidebar-title">Popular Tags</h3>
+          <div class="tags-cloud">
+            <a href="#" class="tag">Digital India</a>
+            <a href="#" class="tag">Technology</a>
+            <a href="#" class="tag">Startup</a>
+            <a href="#" class="tag">E-commerce</a>
+            <a href="#" class="tag">SEO</a>
+            <a href="#" class="tag">UX Design</a>
+            <a href="#" class="tag">Web Development</a>
+            <a href="#" class="tag">Mobile Apps</a>
+            <a href="#" class="tag">Digital Marketing</a>
+            <a href="#" class="tag">Growth</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="section" style="padding-top:0">
+    <div class="container newsletter">
+      <h2 class="newsletter-title">Stay Updated with TechXBharat</h2>
+      <p class="sub">Get the latest insights on digital transformation delivered to your inbox</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email address" class="newsletter-input">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <div class="logo" aria-hidden="true">
+            <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:70px; height:70px"/>
+          </div>
+          <div class="brand-name">TechXBharat</div>
+        </div>
+        <p class="sub">Building modern, inclusive solutions for a billion Indians.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="aboutus.html">About us</a><br>
+        <a href="aboutus.html">Careers</a><br>
+        <a href="aboutus.html">Team</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="service.html">Web Development</a><br>
+        <a href="service.html">App Development</a><br>
+        <a href="service.html">Digital Marketing</a>
+      </div>
+      <div>
+        <h4>Contact Information</h4>
+        <p style="color:var(--muted); margin:0">Feel free to contact & reach us!</p>
+        <p style="color:var(--muted); margin:8px 0">+91 9997511928</p>
+        <p style="color:var(--muted); margin:0">techxbharat52@gmail.com</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <small>© <span id="year"></span> TechXBharat. All rights reserved.</small>
+      <small>Made with ❤️ and ☕ in India</small>
+      <small><a href="#">Privacy</a> · <a href="#">Terms</a></small>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', ()=>{
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Animation on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ 
+          e.target.style.transform='translateY(0)'; 
+          e.target.style.opacity='1'; 
+          observer.unobserve(e.target); 
+        }
+      })
+    }, {threshold:.08});
+    
+    document.querySelectorAll('.blog-card, .sidebar-widget').forEach(el=>{
+      el.style.opacity='0'; 
+      el.style.transform='translateY(12px)'; 
+      el.style.transition='all .5s ease'; 
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

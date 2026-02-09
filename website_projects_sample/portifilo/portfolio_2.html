@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhupesh Giri - Web Developer & Founder</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Custom Styles for Hyper-Visual Dark Theme --- */
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Base dark theme background */
+            background-color: #0F051A;
+            color: #E0E0E0;
+            /* Subtle background glow effect from the reference */
+            background-image: radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.1), transparent 40%), 
+                              radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.1), transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Gradient text effect */
+        .gradient-text {
+            background: linear-gradient(to right, #A855F7, #6366F1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        /* Gradient background for buttons */
+        .gradient-bg {
+            background: linear-gradient(to right, #A855F7, #6366F1);
+        }
+        
+        /* Glassmorphism card effect */
+        .glass-card {
+            /* Semi-transparent background */
+            background: rgba(30, 27, 46, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            /* Subtle border */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Custom section heading with glowing line */
+        .section-heading {
+            position: relative;
+            padding-bottom: 1rem; /* 16px */
+            margin-bottom: 2.5rem; /* 40px */
+            display: inline-block;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 4px;
+            width: 60px;
+            background: #A855F7;
+            border-radius: 2px;
+            /* Glowing effect */
+            box-shadow: 0 0 15px #A855F7, 0 0 25px #A855F7;
+        }
+
+        /* Experience timeline line */
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2.5rem;
+            border-left: 2px solid #3a2d50;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px; /* Adjust to center on the line */
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #A855F7;
+            border: 3px solid #0F051A;
+            box-shadow: 0 0 10px #A855F7;
+        }
+
+        /* Scroll-reveal animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55), transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-opacity-80 backdrop-blur-md border-b border-gray-100/10">
+        <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold flex items-center space-x-2">
+                <span class="gradient-bg text-white w-9 h-9 rounded-lg flex items-center justify-center font-extrabold text-lg">BG</span>
+                <span class="text-gray-100 hidden sm:inline">BhupeshGiri.dev</span>
+            </a>
+            
+            <!-- Nav Links -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#work" class="text-gray-300 hover:text-white transition-colors">Projects</a>
+                <a href="#experience" class="text-gray-300 hover:text-white transition-colors">Experience</a>
+                <a href="#blog" class="text-gray-300 hover:text-white transition-colors">Blog</a>
+                <a href="https://github.com/TechXBharat" target="_blank" class="text-gray-300 hover:text-white transition-colors">GitHub</a>
+            </div>
+            
+            <!-- Hire Me Button -->
+            <a href="mailto:bhupesh@techxbharat.com" class="gradient-bg text-white px-5 py-2.5 rounded-lg font-semibold shadow-lg shadow-purple-500/30 transform hover:scale-105 transition-transform duration-300">
+                Hire Me
+            </a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto max-w-7xl px-6 pt-32 pb-16">
+
+        <!-- Section 1: Hero -->
+        <section id="hero" class="flex flex-col md:flex-row items-center gap-12 min-h-[70vh]">
+            <!-- Left Side: Image and Stats -->
+            <div class="w-full md:w-1/3 flex flex-col items-center text-center fade-in-up">
+                <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-purple-500/50 shadow-2xl shadow-purple-500/20 mb-8">
+                    <!-- Placeholder for Bhupesh's image -->
+                    <img src="https://placehold.co/400x400/606060/FFFFFF?text=Bhupesh+Giri&font=inter" alt="Bhupesh Giri" class="w-full h-full object-cover">
+                </div>
+                <div class="flex justify-center gap-6 w-full">
+                    <div class="text-center">
+                        <h3 class="text-3xl font-bold gradient-text">5+</h3>
+                        <p class="text-gray-400">Years Experience</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-3xl font-bold gradient-text">100+</h3>
+                        <p class="text-gray-400">Projects Done</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-3xl font-bold gradient-text">50+</h3>
+                        <p class="text-gray-400">Recommendations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Intro Text and Stats -->
+            <div class="w-full md:w-2/3 text-center md:text-left fade-in-up" style="animation-delay: 0.2s;">
+                <span class="text-lg font-medium text-purple-400">Hello, I am Bhupesh Giri</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white my-4">
+                    Web Developer & <span class="gradient-text">Founder</span>
+                </h1>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto md:mx-0 mb-8">
+                    Creating stunning, high-performance websites and applications. As the founder of 
+                    <a href="https://techxbharat.com" target="_blank" class="font-bold text-white hover:text-purple-400 transition">TechXBharat</a>, 
+                    I lead a team dedicated to pushing the boundaries of web technology.
+                </p>
+                
+                <!-- Detailed Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-10">
+                    <div class="glass-card rounded-lg p-4">
+                        <h4 class="text-3xl font-bold text-white">100+</h4>
+                        <p class="text-gray-400">Projects Completed</p>
+                    </div>
+                    <div class="glass-card rounded-lg p-4">
+                        <h4 class="text-3xl font-bold text-white">50K+</h4>
+                        <p class="text-gray-400">Lines of Code</p>
+                    </div>
+                    <div class="glass-card rounded-lg p-4">
+                        <h4 class="text-3xl font-bold text-white">20+</h4>
+                        <p class="text-gray-400">Open Source</p>
+                    </div>
+                    <div class="glass-card rounded-lg p-4">
+                        <h4 class="text-3xl font-bold text-white">1K+</h4>
+                        <p class="text-gray-400">Happy Clients</p>
+                    </div>
+                </div>
+                
+                <a href="#work" class="gradient-bg text-white px-8 py-3 rounded-lg text-lg font-semibold shadow-lg shadow-purple-500/30 transform hover:scale-105 transition-transform duration-300 inline-flex items-center gap-2">
+                    View My Work
+                    <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2: My Recent Works -->
+        <section id="work" class="pt-24 fade-in-up">
+            <h2 class="section-heading text-4xl font-bold text-white">My Recent Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project Card 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <img src="https://placehold.co/600x400/1E1B2E/A855F7?text=TechXBharat+Site&font=inter" alt="TechXBharat Website" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">TechXBharat Official Site</h3>
+                        <p class="text-gray-400 mb-4">Full-stack development of the company's main web presence using Next.js, Tailwind CSS, and Firebase.</p>
+                        <a href="#" class="font-medium text-purple-400 hover:text-purple-300 transition-colors inline-flex items-center gap-2">
+                            View Project <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project Card 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <img src="https://placehold.co/600x400/1E1B2E/6366F1?text=E-Commerce+Platform&font=inter" alt="E-Commerce Platform" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">Scalable E-Commerce Platform</h3>
+                        <p class="text-gray-400 mb-4">A robust e-commerce solution built for a major retail client, handling thousands of daily transactions.</p>
+                        <a href="#" class="font-medium text-purple-400 hover:text-purple-300 transition-colors inline-flex items-center gap-2">
+                            View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: My Experience -->
+        <section id="experience" class="pt-24 fade-in-up">
+            <h2 class="section-heading text-4xl font-bold text-white">My Experience</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Column 1: Web Development -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-6">Web Development</h3>
+                    <div class="space-y-4">
+                        <div class="timeline-item">
+                            <span class="text-sm text-purple-400">2020 - Present</span>
+                            <h4 class="text-xl font-semibold text-white mt-1">Founder & CEO</h4>
+                            <p class="text-gray-400">TechXBharat</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="text-sm text-purple-400">2018 - 2020</span>
+                            <h4 class="text-xl font-semibold text-white mt-1">Senior Web Developer</h4>
+                            <p class="text-gray-400">Creative Solutions Ltd.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="text-sm text-purple-400">2017 - 2018</span>
+                            <h4 class="text-xl font-semibold text-white mt-1">Software Engineer</h4>
+                            <p class="text-gray-400">Web Innovators</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Column 2: Leadership & Design -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-6">Leadership & Design</h3>
+                    <div class="space-y-4">
+                        <div class="timeline-item">
+                            <span class="text-sm text-purple-400">2020 - Present</span>
+                            <h4 class="text-xl font-semibold text-white mt-1">Lead Product Designer</h4>
+                            <p class="text-gray-400">TechXBharat</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="text-sm text-purple-400">2019 - 2020</span>
+                            <h4 class="text-xl font-semibold text-white mt-1">UI/UX Consultant</h4>
+                            <p class="text-gray-400">Freelance</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="text-sm text-purple-400">2016 - 2017</span>
+                            <h4 class="text-xl font-semibold text-white mt-1">Web Design Intern</h4>
+                            <p class="text-gray-400">Digital Start</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: My Client's Works (Testimonials) -->
+        <section id="testimonials" class="pt-24 fade-in-up">
+            <h2 class="section-heading text-4xl font-bold text-white">My Client's Works</h2>
+            
+            <div class="glass-card rounded-2xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+                <div class="flex justify-center text-yellow-400 mb-4">
+                    <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                </div>
+                <blockquote class="text-xl md:text-2xl italic text-white leading-relaxed mb-6">
+                    "Bhupesh and his team at TechXBharat transformed our online presence. Their attention to detail, technical skill, and commitment to deadlines are unmatched. Truly a pleasure to work with!"
+                </blockquote>
+                <div class="flex items-center justify-center gap-4">
+                    <img src="https://placehold.co/60x60/A855F7/FFFFFF?text=JD&font=inter" alt="Jane Doe" class="w-14 h-14 rounded-full border-2 border-purple-400">
+                    <div>
+                        <h5 class="text-lg font-semibold text-white">Jane Doe</h5>
+                        <p class="text-purple-300">CEO of ExampleCorp</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: My Recent Blogs -->
+        <section id="blog" class="pt-24 fade-in-up">
+            <h2 class="section-heading text-4xl font-bold text-white">My Recent Blogs</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog Card 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <img src="https://placehold.co/400x300/1E1B2E/A855F7?text=AI+&+Jamstack&font=inter" alt="Blog post 1" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">The Future of Web Development: AI & Jamstack</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Discover how Artificial Intelligence and the Jamstack architecture are converging to create faster...</p>
+                        <a href="#" class="font-medium text-purple-400 hover:text-purple-300 transition-colors inline-flex items-center gap-2">
+                            Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <img src="https://placehold.co/400x300/1E1B2E/6366F1?text=Microservices&font=inter" alt="Blog post 2" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Building Scalable Microservices with Node.js</h3>
+                        <p class="text-gray-400 mb-4 text-sm">A deep dive into the patterns and practices for creating robust and scalable microservices using Node.js...</p>
+                        <a href="#" class="font-medium text-purple-400 hover:text-purple-300 transition-colors inline-flex items-center gap-2">
+                            Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Blog Card 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden group">
+                    <img src="https://placehold.co/400x300/1E1B2E/A855F7?text=Vue.js+Case+Study&font=inter" alt="Blog post 3" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Why We Chose Vue.js for Our New Dashboard</h3>
+                        <p class="text-gray-400 mb-4 text-sm">An in-depth case study on our decision-making process, the development experience, and the final...</p>
+                        <a href="#" class="font-medium text-purple-400 hover:text-purple-300 transition-colors inline-flex items-center gap-2">
+                            Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-100/10 mt-16">
+        <div class="container mx-auto max-w-7xl px-6 py-8 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left">
+            <p class="text-gray-400 mb-4 sm:mb-0">
+                Powered by <a href="https://techxbharat.com" target="_blank" class="font-semibold text-purple-400 hover:text-purple-300">TechXBharat</a>.
+            </p>
+            <div class="flex space-x-6">
+                <a href="https://linkedin.com/in/bhupeshgiri" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    <span class="sr-only">LinkedIn</span>
+                </a>
+                <a href="https://github.com/TechXBharat" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="github" class="w-6 h-6"></i>
+                    <span class="sr-only">GitHub</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Animations and Icons -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.1, // Trigger when 10% of the element is visible
+                }
+            );
+
+            // Observe all elements with the 'fade-in-up' class
+            const elements = document.querySelectorAll(".fade-in-up");
+            elements.forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>

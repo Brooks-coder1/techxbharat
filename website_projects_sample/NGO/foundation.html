@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>भारतीय जनता सुरक्षा फाउंडेशन  - सेवा, समर्पण, सामाजिक उत्थान</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Slick Carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+    
+    <style>
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #3498db;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --purple-color: #9b59b6;
+            --teal-color: #1abc9c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-content {
+            text-align: center;
+        }
+        
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--dark-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background-color: rgba(44, 62, 80, 0.95);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+            margin-right: 8px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        /* Hero Section with Slider */
+        .hero-section {
+            position: relative;
+            height: 90vh;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4));
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            max-width: 800px;
+        }
+        
+        .slide-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+            background: linear-gradient(45deg, #fff, var(--light-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .slide-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease 0.3s;
+            animation-fill-mode: both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-custom {
+            background: linear-gradient(45deg, var(--primary-color), #c0392b);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            display: inline-block;
+            animation: fadeInUp 1s ease 0.6s;
+            animation-fill-mode: both;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-custom:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #c0392b, var(--primary-color));
+            z-index: -1;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        .btn-custom:hover:before {
+            opacity: 1;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+            color: white;
+        }
+        
+        /* Slider Controls */
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .slider-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #6c757d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Card Styling */
+        .custom-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+        
+        .custom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .custom-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .card-text {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        
+        /* Counter Section */
+        .counter-section {
+            background: linear-gradient(135deg, var(--dark-color), #1a252f);
+            color: white;
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .counter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/seed/pattern/1920/1080.jpg');
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .counter-item {
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .counter-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .counter-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Team Section */
+        .team-member {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .team-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--light-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover .team-img {
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+        }
+        
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .team-position {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .team-social a {
+            width: 35px;
+            height: 35px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            background-color: #f1f1f1;
+            position: relative;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: rgba(231, 76, 60, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .author-info h5 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .author-info p {
+            margin: 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Events Section */
+        .event-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .event-date {
+            background: linear-gradient(45deg, var(--primary-color), #c0392b);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-weight: 600;
+        }
+        
+        .event-day {
+            font-size: 2rem;
+            line-height: 1;
+        }
+        
+        .event-month {
+            font-size: 1rem;
+        }
+        
+        .event-content {
+            padding: 25px;
+        }
+        
+        .event-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .event-info {
+            display: flex;
+            margin-bottom: 15px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .event-info i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+        
+        .event-info-item {
+            margin-right: 20px;
+        }
+        
+        /* Gallery Section */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-text {
+            color: white;
+        }
+        
+        .gallery-text h4 {
+            margin-bottom: 5px;
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--dark-color), #1a252f);
+            color: white;
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/seed/newsletter/1920/1080.jpg');
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter-form .form-control {
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form .btn {
+            background: linear-gradient(45deg, var(--primary-color), #c0392b);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Sloka Section */
+        .sloka-section {
+            background: linear-gradient(135deg, var(--dark-color), #1a252f);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sloka-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/seed/sloka/1920/1080.jpg');
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .sloka-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sloka-card:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+        }
+        
+        .sloka-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .sloka-meaning {
+            font-size: 1rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Geet Section */
+        .geet-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .geet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .geet-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .geet-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .geet-lyrics {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        .play-button {
+            background: linear-gradient(45deg, var(--secondary-color), #2980b9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Donation Section */
+        .donation-section {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+        }
+        
+        .donation-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .donation-header {
+            background: linear-gradient(45deg, var(--primary-color), #c0392b);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .donation-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .donation-body {
+            padding: 30px;
+        }
+        
+        .donation-amount {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .amount-btn {
+            width: 80px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .amount-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .amount-btn:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .donation-form .form-control {
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .donation-form .btn {
+            background: linear-gradient(45deg, var(--primary-color), #c0392b);
+            border: none;
+            border-radius: 5px;
+            padding: 12px 30px;
+            font-weight: 600;
+            width: 100%;
+        }
+        
+        .donation-form .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .progress-container {
+            margin-bottom: 20px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            background-color: #f1f1f1;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+        
+        /* Blog Section */
+        .blog-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .blog-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .blog-text {
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            color: #c0392b;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #1a252f);
+            color: white;
+            padding: 50px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/seed/footer/1920/1080.jpg');
+            background-size: cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-form .form-control {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .contact-form .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 0 0 0.25rem rgba(231, 76, 60, 0.25);
+        }
+        
+        .contact-form .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .contact-form textarea {
+            min-height: 120px;
+        }
+        
+        .contact-form .btn {
+            background: linear-gradient(45deg, var(--primary-color), #c0392b);
+            border: none;
+            border-radius: 5px;
+            padding: 12px 30px;
+            font-weight: 600;
+            width: 100%;
+        }
+        
+        .contact-form .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary-color), #c0392b);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-section {
+                height: 70vh;
+            }
+            
+            .donation-amount {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .amount-btn {
+                width: calc(50% - 5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text">BP Social Worker</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="main-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-hands-helping"></i> BP Social Worker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team">Our Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#donation">Donation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sloka">Slokas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#geet">Songs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Slider -->
+    <section id="home" class="hero-section">
+        <!-- Slide 1: Shiksha -->
+        <div class="slide active" style="background-image: url('https://picsum.photos/seed/education/1920/1080.jpg');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h1>शिक्षा - Education</h1>
+                <p>ज्ञान ही शक्ति है, शिक्षा ही विकास की कुंजी है</p>
+                <a href="#" class="btn btn-custom">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Sanskar -->
+        <div class="slide" style="background-image: url('https://picsum.photos/seed/culture/1920/1080.jpg');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h1>संस्कार - Values</h1>
+                <p>संस्कार ही मनुष्य को पशु से भिन्न करते हैं</p>
+                <a href="#" class="btn btn-custom">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Samarpan -->
+        <div class="slide" style="background-image: url('https://picsum.photos/seed/dedication/1920/1080.jpg');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <h1>समर्पण - Dedication</h1>
+                <p>समर्पण भाव से ही सच्ची सेवा संभव है</p>
+                <a href="#" class="btn btn-custom">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <div class="slider-controls">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+    </section>
+
+    <!-- Counter Section -->
+    <section class="counter-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="counter-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="counter-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="counter-number" data-count="5000">0</div>
+                        <div class="counter-label">Members</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="counter-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="counter-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="counter-number" data-count="120">0</div>
+                        <div class="counter-label">Projects</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="counter-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="counter-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="counter-number" data-count="25">0</div>
+                        <div class="counter-label">Awards</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="counter-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="counter-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="counter-number" data-count="8">0</div>
+                        <div class="counter-label">Years of Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>About Us - हमारे बारे में</h2>
+                <p>BP Social Worker is an organization dedicated to social upliftment through education, values, and dedication.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="custom-card">
+                        <img src="https://picsum.photos/seed/education-card/600/400.jpg" class="card-img-top" alt="शिक्षा">
+                        <div class="card-body">
+                            <h5 class="card-title">शिक्षा - Education</h5>
+                            <p class="card-text">We are committed to providing quality education to children and youth so that they can achieve success in their lives.</p>
+                            <a href="#" class="btn btn-sm btn-custom">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="custom-card">
+                        <img src="https://picsum.photos/seed/culture-card/600/400.jpg" class="card-img-top" alt="संस्कार">
+                        <div class="card-body">
+                            <h5 class="card-title">संस्कार - Values</h5>
+                            <p class="card-text">We organize various programs to preserve and promote our culture and values.</p>
+                            <a href="#" class="btn btn-sm btn-custom">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="custom-card">
+                        <img src="https://picsum.photos/seed/dedication-card/600/400.jpg" class="card-img-top" alt="समर्पण">
+                        <div class="card-body">
+                            <h5 class="card-title">समर्पण - Dedication</h5>
+                            <p class="card-text">Our dedication to social service inspires us to help those who need assistance.</p>
+                            <a href="#" class="btn btn-sm btn-custom">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Team - हमारी टीम</h2>
+                <p>Our dedicated team committed to social service</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-member">
+                        <img src="https://picsum.photos/seed/person1/300/300.jpg" alt="टीम सदस्य" class="team-img">
+                        <h4 class="team-name">Rajesh Kumar</h4>
+                        <p class="team-position">Founder</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-member">
+                        <img src="https://picsum.photos/seed/person2/300/300.jpg" alt="टीम सदस्य" class="team-img">
+                        <h4 class="team-name">Priya Singh</h4>
+                        <p class="team-position">Vice President</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-member">
+                        <img src="https://picsum.photos/seed/person3/300/300.jpg" alt="टीम सदस्य" class="team-img">
+                        <h4 class="team-name">Amit Sharma</h4>
+                        <p class="team-position">Secretary</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="team-member">
+                        <img src="https://picsum.photos/seed/person4/300/300.jpg" alt="टीम सदस्य" class="team-img">
+                        <h4 class="team-name">Nita Gupta</h4>
+                        <p class="team-position">Treasurer</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section testimonials-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>What People Say - लोग क्या कहते हैं</h2>
+                <p>Feedback from people impacted by our work</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"BP Social Worker has spread the light of education in our village. Due to their dedication, our children are now getting better education."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/testimonial1/100/100.jpg" alt="व्यक्ति" class="author-img">
+                            <div class="author-info">
+                                <h5>Ram Prakash</h5>
+                                <p>Village Head</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"I have worked with BP Social Worker for 5 years and it has been a very meaningful experience. I understood the true meaning of social service by working with them."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/testimonial2/100/100.jpg" alt="व्यक्ति" class="author-img">
+                            <div class="author-info">
+                                <h5>Sunita Devi</h5>
+                                <p>Volunteer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Due to the education program run by BP Social Worker, my daughter has become an engineer today. I will always be grateful to this organization."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/testimonial3/100/100.jpg" alt="व्यक्ति" class="author-img">
+                            <div class="author-info">
+                                <h5>Meena Kumari</h5>
+                                <p>Parent</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Upcoming Events - आगामी आयोजन</h2>
+                <p>Programs organized by us</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="event-date">
+                                    <div class="event-day">15</div>
+                                    <div class="event-month">Aug</div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="event-content">
+                                    <h5 class="event-title">Education Awareness Camp</h5>
+                                    <div class="event-info">
+                                        <div class="event-info-item">
+                                            <i class="fas fa-clock"></i> 10:00 AM
+                                        </div>
+                                        <div class="event-info-item">
+                                            <i class="fas fa-map-marker-alt"></i> Delhi
+                                        </div>
+                                    </div>
+                                    <p>A special camp to spread awareness about the importance of education in rural areas.</p>
+                                    <a href="#" class="btn btn-sm btn-custom">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="event-date">
+                                    <div class="event-day">22</div>
+                                    <div class="event-month">Aug</div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="event-content">
+                                    <h5 class="event-title">Cleanliness Campaign</h5>
+                                    <div class="event-info">
+                                        <div class="event-info-item">
+                                            <i class="fas fa-clock"></i> 9:00 AM
+                                        </div>
+                                        <div class="event-info-item">
+                                            <i class="fas fa-map-marker-alt"></i> Mumbai
+                                        </div>
+                                    </div>
+                                    <p>A special program under the Swachh Bharat Abhiyan to make people aware about cleanliness.</p>
+                                    <a href="#" class="btn btn-sm btn-custom">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="event-date">
+                                    <div class="event-day">05</div>
+                                    <div class="event-month">Sep</div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="event-content">
+                                    <h5 class="event-title">Teacher Honor Ceremony</h5>
+                                    <div class="event-info">
+                                        <div class="event-info-item">
+                                            <i class="fas fa-clock"></i> 4:00 PM
+                                        </div>
+                                        <div class="event-info-item">
+                                            <i class="fas fa-map-marker-alt"></i> Lucknow
+                                        </div>
+                                    </div>
+                                    <p>A special ceremony to honor teachers from rural areas on the occasion of Teachers' Day.</p>
+                                    <a href="#" class="btn btn-sm btn-custom">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="event-date">
+                                    <div class="event-day">12</div>
+                                    <div class="event-month">Sep</div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="event-content">
+                                    <h5 class="event-title">Children's Day Celebration</h5>
+                                    <div class="event-info">
+                                        <div class="event-info-item">
+                                            <i class="fas fa-clock"></i> 11:00 AM
+                                        </div>
+                                        <div class="event-info-item">
+                                            <i class="fas fa-map-marker-alt"></i> Patna
+                                        </div>
+                                    </div>
+                                    <p>Organization of various competitions and cultural programs for children on the occasion of Children's Day.</p>
+                                    <a href="#" class="btn btn-sm btn-custom">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Gallery - गैलरी</h2>
+                <p>Glimpses of our activities and programs</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery1/600/400.jpg" alt="गैलरी" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h4>Education Camp</h4>
+                                <p>Education camp for rural children</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery2/600/400.jpg" alt="गैलरी" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h4>Cleanliness Campaign</h4>
+                                <p>Activities under Swachh Bharat Abhiyan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery3/600/400.jpg" alt="गैलरी" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h4>Tree Plantation</h4>
+                                <p>Tree plantation campaign for environmental conservation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery4/600/400.jpg" alt="गैलरी" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h4>Cultural Program</h4>
+                                <p>Cultural program presented by children</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery5/600/400.jpg" alt="गैलरी" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h4>Medical Camp</h4>
+                                <p>Free medical camp in rural areas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="gallery-item">
+                        <img src="https://picsum.photos/seed/gallery6/600/400.jpg" alt="गैलरी" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h4>Tree Plantation</h4>
+                                <p>Volunteers in tree plantation campaign</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donation" class="donation-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Support Us - हमें सहयोग करें</h2>
+                <p>Your contribution can make a difference in someone's life</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="donation-card">
+                        <div class="donation-header">
+                            <h3>Make a Donation</h3>
+                        </div>
+                        <div class="donation-body">
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Raised: ₹45,000</span>
+                                    <span>Goal: ₹100,000</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">45%</div>
+                                </div>
+                            </div>
+                            
+                            <form class="donation-form">
+                                <div class="donation-amount">
+                                    <button type="button" class="amount-btn">₹500</button>
+                                    <button type="button" class="amount-btn">₹1000</button>
+                                    <button type="button" class="amount-btn">₹2000</button>
+                                    <button type="button" class="amount-btn">₹5000</button>
+                                </div>
+                                
+                                <input type="text" class="form-control" placeholder="Other Amount">
+                                <input type="text" class="form-control" placeholder="Full Name">
+                                <input type="email" class="form-control" placeholder="Email">
+                                <input type="text" class="form-control" placeholder="Phone">
+                                
+                                <button type="submit" class="btn">Donate Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="custom-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Why Donate?</h5>
+                            <p class="card-text">Your donation helps us provide education, healthcare, and other essential services to those in need. Every contribution, no matter how small, makes a significant impact.</p>
+                            
+                            <h5 class="card-title mt-4">How Your Donation Helps</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Provide education to underprivileged children</span>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Organize health camps in rural areas</span>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Support women empowerment programs</span>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Provide clean drinking water facilities</span>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span>Support environmental conservation initiatives</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Latest Blogs - नवीनतम ब्लॉग</h2>
+                <p>Stay updated with our latest activities and stories</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-card">
+                        <img src="https://picsum.photos/seed/blog1/600/400.jpg" alt="ब्लॉग" class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-date">
+                                <i class="far fa-calendar-alt me-2"></i> August 10, 2023
+                            </div>
+                            <h5 class="blog-title">Importance of Education in Rural Areas</h5>
+                            <p class="blog-text">Education is the key to unlocking the potential of rural areas and bringing about sustainable development...</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-card">
+                        <img src="https://picsum.photos/seed/blog2/600/400.jpg" alt="ब्लॉग" class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-date">
+                                <i class="far fa-calendar-alt me-2"></i> July 25, 2023
+                            </div>
+                            <h5 class="blog-title">Women Empowerment: A Path to Progress</h5>
+                            <p class="blog-text">Empowering women is not just a moral imperative but also a strategic necessity for sustainable development...</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="blog-card">
+                        <img src="https://picsum.photos/seed/blog3/600/400.jpg" alt="ब्लॉग" class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-date">
+                                <i class="far fa-calendar-alt me-2"></i> July 15, 2023
+                            </div>
+                            <h5 class="blog-title">Environmental Conservation: Our Responsibility</h5>
+                            <p class="blog-text">Protecting the environment is not just the duty of governments but of every individual...</p>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 style="color: white;">Subscribe to Our Newsletter</h2>
+                <p style="color: rgba(255, 255, 255, 0.8);">Stay updated with our latest updates and events</p>
+            </div>
+            
+            <form class="newsletter-form d-flex" data-aos="fade-up" data-aos-delay="200">
+                <input type="email" class="form-control me-2" placeholder="Enter your email" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Sloka Section -->
+    <section id="sloka" class="section sloka-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 style="color: white;">Inspirational Slokas - प्रेरणादायक श्लोक</h2>
+                <p style="color: rgba(255, 255, 255, 0.8);">Ancient wisdom to guide our lives</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="sloka-card">
+                        <p class="sloka-text">"सर्वे भवन्तु सुखिनः, सर्वे सन्तु निरामयाः।<br>सर्वे भद्राणि पश्यन्तु, मा कश्चिद्दुःखभाग्भवेत्।"</p>
+                        <p class="sloka-meaning">May all be happy, may all be healthy, may all see good things, and may no one suffer.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="sloka-card">
+                        <p class="sloka-text">"वसुधैव कुटुम्बकम्"<br></p>
+                        <p class="sloka-meaning">The whole world is one family.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="sloka-card">
+                        <p class="sloka-text">"अहिंसा परमो धर्मः, धर्म हिंसा तथैव च।"<br></p>
+                        <p class="sloka-meaning">Non-violence is the highest virtue, and so is violence in the service of dharma.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="sloka-card">
+                        <p class="sloka-text">"परोपकारार्थमिदं शरीरम्।"<br></p>
+                        <p class="sloka-meaning">This body is for the benefit of others.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Geet Section -->
+    <section id="geet" class="section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Inspirational Songs - प्रेरणादायक गीत</h2>
+                <p>Patriotic and social service songs that inspire us</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="geet-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="geet-title">Vande Mataram</h5>
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        <p class="geet-lyrics">
+                            सुजलाम् सुफलाम् मलयज शीतलाम्<br>
+                            शस्य श्यामलाम् मातरम्<br>
+                            शुभ्र ज्योत्स्ना पुलकित यामिनीम्<br>
+                            फुल्ल कुसुमित द्रुमदल शोभिनीम्<br>
+                            सुहासिनीं सुमधुर भाषिणीं<br>
+                            सुखदाम् वरदाम् मातरम्
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="geet-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="geet-title">Saare Jahaan Se Achha</h5>
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        <p class="geet-lyrics">
+                            सारे जहाँ से अच्छा, हिंदोस्तान हमारा<br>
+                            हम बुलबुलें हैं इसकी, यह गुलशन हमारा<br>
+                            पूरब और पश्चिम, दक्षिण और उत्तर<br>
+                            सब तरफ से अच्छा, हिंदोस्तान हमारा
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="geet-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="geet-title">Aao Tumhare Paon Mein</h5>
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        <p class="geet-lyrics">
+                            आओ तुम्हारे पैरों में, रख दूँ अपना सर<br>
+                            देना है तुम्हें कुछ भी, ले लो मेरा दर<br>
+                            तेरी राह में जो भी आएगा, दूर कर दूँगा<br>
+                            तेरी सेवा में अपना, प्राण भी लुटा दूँगा
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="geet-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="geet-title">Ae Mere Watan Ke Logon</h5>
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        <p class="geet-lyrics">
+                            ऐ मेरे वतन के लोगो, जरा आँख में भर लो पानी<br>
+                            जो शहीद हुए हैं उनकी, जरा याद करो कुर्बानी<br>
+                            ओ भाई, वो दिन याद करो, ओ भाई, वो दिन याद करो<br>
+                            जब तीर चले थे आँखों पे, और लाली लगी थी लाज पे
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="footer-logo">
+                        <i class="fas fa-hands-helping"></i> BP Social Worker
+                    </div>
+                    <p>We are committed to the upliftment of society and serve people through education, values, and dedication.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="mb-4">Quick Links - त्वरित लिंक</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#donation">Donation</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#sloka">Slokas</a></li>
+                        <li><a href="#geet">Songs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="mb-4">Contact Us - संपर्क करें</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123, Social Service Road, New Delhi</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@bpsocialworker.org</li>
+                    </ul>
+                    
+                    <div class="contact-form">
+                        <h5 class="mb-3">Send Message</h5>
+                        <form>
+                            <input type="text" class="form-control" placeholder="Your Name">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                            <textarea class="form-control" placeholder="Your Message"></textarea>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BP Social Worker. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Slick Carousel JS -->
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Loading screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loadingScreen = document.getElementById('loading-screen');
+                loadingScreen.style.opacity = '0';
+                setTimeout(function() {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('main-navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Slider functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            let currentSlide = 0;
+            
+            // Function to show a specific slide
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+                
+                currentSlide = index;
+            }
+            
+            // Function to go to the next slide
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+            
+            // Set up automatic slide rotation
+            setInterval(nextSlide, 5000);
+            
+            // Add click event to dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+            
+            // Play button functionality
+            const playButtons = document.querySelectorAll('.play-button');
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('fa-play')) {
+                        icon.classList.remove('fa-play');
+                        icon.classList.add('fa-pause');
+                    } else {
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                    }
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Counter animation
+            const counters = document.querySelectorAll('.counter-number');
+            const speed = 200;
+            
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(() => animateCounters(), 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                });
+            };
+            
+            // Run counter animation when element is in viewport
+            const counterSection = document.querySelector('.counter-section');
+            const observerOptions = {
+                threshold: 0.7
+            };
+            
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            observer.observe(counterSection);
+            
+            // Back to top button
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.add('active');
+                } else {
+                    backToTopButton.classList.remove('active');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Donation amount buttons
+            const amountButtons = document.querySelectorAll('.amount-btn');
+            amountButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    amountButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('input[type="email"]');
+                const email = emailInput.value;
+                
+                // Show success message (in a real application, you would send this data to a server)
+                alert('Thank you! You have successfully subscribed to our newsletter.');
+                
+                // Reset form
+                emailInput.value = '';
+            });
+            
+            // Contact form submission
+            const contactForm = document.querySelector('.contact-form form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show success message (in a real application, you would send this data to a server)
+                alert('Thank you! Your message has been sent successfully.');
+                
+                // Reset form
+                this.reset();
+            });
+            
+            // Donation form submission
+            const donationForm = document.querySelector('.donation-form');
+            donationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show success message (in a real application, you would send this data to a server)
+                alert('Thank you! Your donation has been submitted successfully.');
+                
+                // Reset form
+                this.reset();
+                amountButtons.forEach(btn => btn.classList.remove('active'));
+            });
+        });
+    </script>
+</body>
+</html>

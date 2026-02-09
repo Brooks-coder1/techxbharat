@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books - Nishee Jyotish & Tantra Vidya Kendra</title>
+<link rel="icon" href="icon.jpg" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins','Tiro Devanagari Hindi',sans-serif;
+  background-color:#fffaf0;
+  background-image:url('bg.jpg');
+  background-size:cover;
+  background-attachment:fixed;
+  color:#fefefe;
+  overflow-x:hidden;
+}
+
+/* COLORS */
+:root{
+  --saffron:#FF9933;
+  --deep-saffron:#D2691E;
+  --sacred-yellow:#FFC72C;
+  --sandalwood:#F4E4C1;
+  --dark-bg:#2C1810;
+  --light-bg:rgba(44,24,16,0.85);
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  background:linear-gradient(90deg,var(--saffron),var(--deep-saffron));
+  padding:15px 50px;
+  display:flex;justify-content:space-between;align-items:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+  z-index:1000;
+}
+.logo{
+  font-size:28px;font-weight:700;color:#fff;
+  display:flex;align-items:center;gap:10px;
+}
+.logo span:first-child{
+  font-size:34px;animation:glow 2s infinite;
+}
+@keyframes glow{
+  0%,100%{text-shadow:0 0 8px #fff;}
+  50%{text-shadow:0 0 20px var(--sacred-yellow);}
+}
+.nav-links a{
+  color:#fff;text-decoration:none;
+  margin:0 15px;font-weight:600;transition:.3s;
+}
+.nav-links a:hover{color:var(--sacred-yellow);}
+.nav-links .active{color:var(--sacred-yellow);}
+
+/* HEADER */
+.header-section{
+  height:70vh;
+  background:rgba(44,24,16,0.8);
+  backdrop-filter:blur(4px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding-top:80px;
+}
+.header-section h1{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:3.2rem;color:var(--saffron);
+  text-shadow:0 0 25px rgba(255,153,51,0.8);
+  margin-bottom:10px;
+}
+.header-section p{
+  color:var(--sandalwood);
+  max-width:700px;
+  line-height:1.7;
+  font-style:italic;
+}
+
+/* BOOK SECTION */
+.books-section{
+  background:var(--light-bg);
+  padding:100px 40px;
+  text-align:center;
+}
+.books-section h2{
+  color:var(--saffron);
+  font-size:2.3rem;
+  margin-bottom:40px;
+  text-shadow:0 0 10px rgba(255,153,51,0.5);
+}
+.book-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:40px;
+}
+.book-card{
+  background:rgba(255,255,255,0.08);
+  border-radius:15px;
+  overflow:hidden;
+  width:280px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.book-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 40px rgba(255,153,51,0.4);
+}
+.book-card img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+}
+.book-info{
+  padding:20px;
+}
+.book-info h3{
+  color:var(--sacred-yellow);
+  margin-bottom:10px;
+  font-size:1.2rem;
+}
+.book-info p{
+  color:var(--sandalwood);
+  font-size:0.95rem;
+  line-height:1.5;
+  margin-bottom:15px;
+}
+.book-info a{
+  display:inline-block;
+  background:var(--saffron);
+  color:#fff;
+  text-decoration:none;
+  padding:8px 16px;
+  border-radius:25px;
+  transition:.3s;
+  font-weight:600;
+}
+.book-info a:hover{
+  background:var(--deep-saffron);
+  transform:scale(1.05);
+}
+
+/* SCROLL & WHATSAPP */
+#scrollTopBtn, #whatsappBtn {display:flex;align-items:center;justify-content:center;transition:.3s;}
+#scrollTopBtn:hover, #whatsappBtn:hover{transform:scale(1.1);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{flex-direction:column;padding:10px 20px;}
+  .nav-links{margin-top:10px;}
+  .book-grid{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo"><span>ॐ</span> Nishee</div>
+  <div class="nav-links">
+    <a href="astrology_website.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="sevices.html">Services</a>
+    <a href="book.html" class="active">Books</a>
+    <a href="pooja.html">Pooja</a>
+    <a href="contact.html">Contact</a>
+    
+  </div>
+</nav>
+
+<!-- HEADER -->
+<section class="header-section">
+  <h1>Our Sacred Books</h1>
+  <p>Dive into divine wisdom through our curated spiritual and astrological books — available to read and download.</p>
+  <br>
+  <!-- BOOK SEARCH -->
+<div class="book-search" style="text-align:center;margin-bottom:40px;">
+  <input type="text" id="bookSearchInput" placeholder="Search books by title or topic..." style="padding:10px 20px;width:80%;max-width:500px;border-radius:25px;border:none;outline:none;font-size:1rem;">
+</div>
+</section>
+
+<style>
+    /* BOOK SEARCH BAR */
+.book-search input {
+  width: 80%;
+  max-width: 500px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: 2px solid var(--saffron);
+  outline: none;
+  font-size: 1rem;
+  transition: 0.3s;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--sandalwood);
+  text-align: center;
+}
+
+.book-search input::placeholder {
+  color: var(--sandalwood);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.book-search input:focus {
+  border-color: var(--sacred-yellow);
+  box-shadow: 0 0 12px rgba(255, 153, 51, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+</style>
+
+
+<!-- BOOK SHOWCASE -->
+<section class="books-section">
+  <h2>Explore Our Collection</h2>
+  <div class="book-grid">
+
+    <div class="book-card">
+      <img src="tantra.jpg" alt="Book 1">
+      <div class="book-info">
+        <h3>Tantra & Cosmic Energy</h3>
+        <p>Unlock the mysteries of spiritual awakening and inner healing through the principles of Tantra.</p>
+        <a href="book1.pdf" target="_blank"><i class="fas fa-book-open"></i> View PDF</a>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <img src="astrology.jpg" alt="Book 2">
+      <div class="book-info">
+        <h3>Jyotish: Light of the Stars</h3>
+        <p>Discover how Vedic astrology reveals your karmic path and the rhythm of cosmic destiny.</p>
+        <a href="book2.pdf" target="_blank"><i class="fas fa-book-open"></i> View PDF</a>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <img src="traot_card.webp" alt="Book 3">
+      <div class="book-info">
+        <h3>Tarot of the Soul</h3>
+        <p>Journey through tarot archetypes that mirror your spiritual growth and emotional truth.</p>
+        <a href="book3.pdf" target="_blank"><i class="fas fa-book-open"></i> View PDF</a>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <img src="life.jpg" alt="Book 4">
+      <div class="book-info">
+        <h3>Mantras for Inner Peace</h3>
+        <p>Ancient mantras and rituals to restore balance, harmony, and divine connection in your life.</p>
+        <a href="book1.pdf" target="_blank"><i class="fas fa-book-open"></i> View PDF</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/8923606739" target="_blank" id="whatsappBtn" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<style>
+#scrollTopBtn {
+    position: fixed;
+    bottom: 40px;
+    right: 30px;
+    z-index: 999;
+    background: var(--saffron);
+    color: #fff;
+    border: none;
+    outline: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: none;
+    transition: 0.3s;
+}
+#scrollTopBtn:hover {
+    background: var(--deep-saffron);
+    transform: scale(1.1);
+}
+#whatsappBtn {
+    position: fixed;
+    bottom: 110px;
+    right: 30px;
+    z-index: 999;
+    background: #25D366;
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+#whatsappBtn:hover {
+    background: #1ebe57;
+    transform: scale(1.1);
+}
+</style>
+
+<script>
+const scrollBtn = document.getElementById("scrollTopBtn");
+window.addEventListener('scroll', () => {
+  scrollBtn.style.display = (document.documentElement.scrollTop > 300) ? "flex" : "none";
+});
+scrollBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+
+<!-- COMPACT SPIRITUAL FOOTER -->
+<footer>
+  <div class="footer-wrapper">
+    <!-- Floating Diyas -->
+    <div class="footer-diyas">
+      <div class="diya"></div>
+      <div class="diya"></div>
+      <div class="diya"></div>
+      <div class="diya"></div>
+    </div>
+
+    <div class="footer-content">
+      <!-- About -->
+      <div class="footer-about">
+        <h3>About Nishee</h3>
+     <p>At Nishee Jyotish & Tantra Vidya Kendra, under the guidance of Astrologer Nishkarsh Sharma, <br>the mission goes beyond astrology—it is a journey of awakening, healing, and transformation.<br> Rooted in ancient Indian wisdom yet aligned with modern understanding, Nishee serves<br> as a sanctuary for those seeking clarity, balance, and spiritual growth. Guided by<br> truth, compassion, and divine purpose, it continues to inspire every soul to rediscover <br>inner strength and walk the path of light with confidence and harmony.</p>
+ 
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="astrology_website.html">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#books">Books</a></li>
+          <li><a href="#pooja">Pooja</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social & Newsletter -->
+      <div class="footer-social">
+        <h3>Stay Connected</h3>
+        <div class="social-icons">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/nishee001/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/8923606739" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Your Email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 Nishee Jyotish & Tantra Vidya Kendra | All Rights Reserved</p>
+    <div class ="footer-credit">
+      <p>Devloped by <a href="https://techxbharat.rf.gd/">TechXBharat</a></p>
+    <style>
+      .footer-credit a{
+        text-decoration:none;
+        color:#FFC72C;
+      }
+    </style>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* COMPACT SPIRITUAL FOOTER STYLES */
+footer{
+  background: linear-gradient(135deg, #D2691E, #2C1810);
+  color: #F4E4C1;
+  font-family: 'Poppins', sans-serif;
+  padding: 40px 20px 20px; /* Compact size */
+  position: relative;
+  overflow: hidden;
+  min-height: 100px; /* Fixed height */
+}
+
+/* Floating Diyas */
+.footer-diyas .diya{
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: url('diya.png') no-repeat center/contain;
+  animation:floatDiyas 6s ease-in-out infinite;
+  opacity: 0.8;
+}
+.footer-diyas .diya:nth-child(1){top:10%; left:5%; animation-delay:0s;}
+.footer-diyas .diya:nth-child(2){top:20%; right:10%; animation-delay:2s;}
+.footer-diyas .diya:nth-child(3){bottom:15%; left:15%; animation-delay:4s;}
+.footer-diyas .diya:nth-child(4){bottom:10%; right:5%; animation-delay:1s;}
+
+@keyframes floatDiyas{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-10px) scale(1.1);}
+}
+
+/* Footer Wrapper */
+.footer-wrapper{
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Footer Content */
+.footer-content{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+/* About Section */
+.footer-about h3{
+  color: #FF9933;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  position: relative;
+}
+.footer-about h3::after{
+  content:'';
+  display:block;
+  width:40px;
+  height:2px;
+  background:#FFC72C;
+  margin-top:5px;
+  border-radius:2px;
+}
+.footer-about p{
+  line-height:1.6;
+  color:#F4E4C1;
+  opacity:0.9;
+  font-size:0.95rem;
+}
+
+/* Quick Links */
+.footer-links h3{
+  color:#FF9933;
+  margin-bottom:10px;
+  font-size:1.3rem;
+}
+.footer-links ul{
+  list-style:none;
+  padding:0;
+}
+.footer-links ul li{
+  margin:8px 0;
+}
+.footer-links ul li a{
+  text-decoration:none;
+  color:#F4E4C1;
+  font-weight:500;
+  transition:0.3s;
+  position: relative;
+}
+.footer-links ul li a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-2px;
+  width:0%;
+  height:2px;
+  background:#FFC72C;
+  transition:0.3s;
+}
+.footer-links ul li a:hover::after{
+  width:100%;
+}
+.footer-links ul li a:hover{
+  color:#FFC72C;
+}
+
+/* Social & Newsletter */
+.footer-social h3{
+  color:#FF9933;
+  margin-bottom:10px;
+  font-size:1.3rem;
+}
+.footer-social .social-icons{
+  display:flex;
+  gap:12px;
+  margin-bottom:15px;
+}
+.footer-social .social-icons a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  background:#FF9933;
+  color:#fff;
+  border-radius:50%;
+  font-size:18px;
+  transition:0.3s;
+}
+.footer-social .social-icons a:hover{
+  transform:translateY(-4px) scale(1.2);
+  background:#FFC72C;
+  color:#2C1810;
+}
+
+/* Newsletter */
+.newsletter-form{
+  display:flex;
+  gap:8px;
+}
+.newsletter-form input{
+  flex:1;
+  padding:8px 12px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  transition:0.3s;
+}
+.newsletter-form input:focus{
+  box-shadow:0 0 6px #FFC72C;
+}
+.newsletter-form button{
+  padding:8px 18px;
+  border-radius:20px;
+  border:none;
+  background:#FF9933;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+.newsletter-form button:hover{
+  background:#C41E3A;
+  transform:scale(1.05);
+}
+
+/* Footer Bottom */
+.footer-bottom{
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.2);
+  padding-top:15px;
+  font-size:0.85rem;
+  color:#F4E4C1;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .footer-content{
+    flex-direction:column;
+    text-align:center;
+    gap:20px;
+  }
+  .newsletter-form{
+    flex-direction:column;
+  }
+  .footer-social .social-icons{
+    justify-content:center;
+  }
+}
+</style>
+
+
+</body>
+<script>
+  const searchInput = document.getElementById('bookSearchInput');
+  const books = document.querySelectorAll('.book-card');
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase();
+
+    books.forEach(book => {
+      const title = book.querySelector('h3').textContent.toLowerCase();
+      const desc = book.querySelector('p').textContent.toLowerCase();
+      if(title.includes(query) || desc.includes(query)){
+        book.style.display = 'block';
+      } else {
+        book.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</html>

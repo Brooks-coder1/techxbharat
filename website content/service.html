@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Services | TechXBharat</title>
+  <meta name="author" content="TechXBharat" />
+  <link rel="icon" href="E:\me\TechXBharat\images\TechXBharat.png" type="image/x-icon">
+  <meta name="description" content="TechXBharat offers comprehensive digital services: web development, SEO, content writing, and digital marketing to power your business growth." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#0f172a;           /* slate-900 */
+      --muted:#475569;         /* slate-600 */
+      --border:#e2e8f0;        /* slate-200 */
+      --soft:#f8fafc;          /* slate-50 */
+      --brand:#f97316;         /* orange-500 */
+      --brand-dark:#ea580c;    /* orange-600 */
+      --brand-ghost:#fff3e9;   /* light orange */
+      --card:#ffffff;
+      --radius:18px;
+      --shadow:0 12px 30px rgba(2,8,23,.08);
+      --shadow-lg:0 30px 60px rgba(2,8,23,.10);
+      --container:1160px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg);}
+    img{max-width:100%; display:block}
+    a{text-decoration:none; color:inherit}
+    .container{width:min(var(--container), 92vw); margin-inline:auto}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(8px); background:rgba(255,255,255,.7); border-bottom:1px solid var(--border); z-index:40}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+
+    .brand-name{font-family:"Space Grotesk", Inter, sans-serif; font-weight:700; letter-spacing:.2px}
+    .nav-links{display:flex; gap:22px; align-items:center}
+    .nav-links a{color:var(--muted); font-weight:600}
+    .nav-links a.active, .nav-links a:hover{color:var(--brand)}
+    .nav-cta{padding:10px 16px; border-radius:12px; background:var(--brand); color:rgb(255, 255, 255); font-weight:700; box-shadow:var(--shadow)}
+    .nav-cta:hover{background:var(--brand-dark)}
+    .menu-btn{display:none; border:1px solid var(--border); padding:10px 12px; border-radius:10px; background:white}
+
+    /* Mobile menu */
+    .mobile{display:none; border-top:1px solid var(--border);}
+    .mobile a{display:block; padding:14px 4px; color:var(--muted); font-weight:600}
+    .mobile a:hover{color:var(--brand)}
+
+    /* Page Header */
+    .page-header{padding:80px 0 40px; text-align:center; background:var(--soft); border-bottom:1px solid var(--border)}
+    .page-header h1{font-family:"Space Grotesk", Inter, sans-serif; font-size:42px; margin:0 0 12px}
+    .breadcrumb{display:flex; justify-content:center; gap:8px; color:var(--muted); font-size:14px}
+    .breadcrumb a:hover{color:var(--brand)}
+
+    /* Services */
+    .section{padding:64px 0}
+    .section h2{font-family:"Space Grotesk", Inter, sans-serif; font-size:34px; margin:0 0 10px}
+    .sub{color:var(--muted); margin-bottom:26px}
+    .cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; box-shadow:var(--shadow); transition:transform .15s ease}
+    .card:hover{transform:translateY(-4px)}
+    .icon{width:52px; height:52px; border-radius:12px; display:grid; place-items:center; background:var(--brand-ghost); font-size:24px; margin-bottom:16px}
+    .card h3{margin:0 0 12px; font-size:20px}
+    .card p{margin:0; color:var(--muted)}
+    .service-list{margin:16px 0; padding-left:20px}
+    .service-list li{margin-bottom:8px; color:var(--muted)}
+
+    /* CTA Section */
+    .cta-section{background:var(--brand-ghost); border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+    .cta-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center}
+    .phone-link{display:inline-block; margin-top:16px; padding:12px 24px; background:var(--brand); color:white; border-radius:12px; font-weight:700}
+    .phone-link:hover{background:var(--brand-dark)}
+
+    /* Process Section */
+    .process-cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:40px}
+    .process-card{background:white; border:1px solid var(--border); border-radius:16px; padding:24px; text-align:center}
+    .process-number{width:40px; height:40px; border-radius:50%; background:var(--brand); color:white; display:grid; place-items:center; margin:0 auto 16px; font-weight:700}
+
+    /* Footer */
+    footer{padding:40px 0 20px; background:#fff; border-top:1px solid var(--border)}
+    .foot-grid{display:grid; grid-template-columns: 1.1fr .9fr .9fr .9fr; gap:18px}
+    footer h4{margin:0 0 10px}
+    footer a{color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .cards, .process-cards{grid-template-columns:repeat(2, 1fr)}
+      .cta-grid{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none}
+      .menu-btn{display:inline-grid}
+      .cards, .process-cards{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:70px; height:70px"/>
+        </div>
+        <div class="brand-name">TechXBharat</div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About us</a>
+        <a class="active" href="services.html">Services</a>
+        <a href="contactus.html">Contact us</a>
+        <a href="blog.html">Blog</a>
+        <a class="nav-cta" href="signup.html">Sign up</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open Menu">☰</button>
+    </div>
+    <div class="container mobile" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About us</a>
+      <a href="services.html">Services</a>
+      <a href="contactus.html">Contact us</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cta" style="display:inline-block; margin:8px 0 14px" href="signup.html">Sign up</a>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Services</span>
+      </div>
+      <h1>Our <span style="color:var(--brand)">Services</span></h1>
+      <p class="sub">Comprehensive digital solutions to power your business growth</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:40px">
+        <h2>What We <span style="color:var(--brand)">Offer</span></h2>
+        <p class="sub">We provide end-to-end digital solutions to help your business thrive in the digital era</p>
+      </div>
+      
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🌐</div>
+          <h3>Website Development</h3>
+          <p>Complete web solutions tailored to your business needs</p>
+          <ul class="service-list">
+            <li>Graphic Designing</li>
+            <li>UI/UX Web Designing</li>
+            <li>Sketch Designing</li>
+          </ul>
+        </article>
+        
+        <article class="card">
+          <div class="icon">📈</div>
+          <h3>SEO & Content Writing</h3>
+          <p>Boost your online visibility with our expert SEO strategies</p>
+          <ul class="service-list">
+            <li>Digital Market Planning</li>
+            <li>Business Management</li>
+            <li>Market Data Analyzing</li>
+          </ul>
+        </article>
+        
+        <article class="card">
+          <div class="icon">📱</div>
+          <h3>App Development</h3>
+          <p>Creating mobile experiences that users love</p>
+          <ul class="service-list">
+            <li>iOS App Development</li>
+            <li>Android App Development</li>
+            <li>Cross-Platform Solutions</li>
+          </ul>
+        </article>
+        
+        <article class="card">
+          <div class="icon">🎯</div>
+          <h3>Digital Marketing</h3>
+          <p>Reach your audience effectively with targeted campaigns</p>
+          <ul class="service-list">
+            <li>Social Media Marketing</li>
+            <li>PPC Campaign Management</li>
+            <li>Conversion Rate Optimization</li>
+          </ul>
+        </article>
+        
+        <article class="card">
+          <div class="icon">🛒</div>
+          <h3>E-commerce Solutions</h3>
+          <p>Build your online store with our expert guidance</p>
+          <ul class="service-list">
+            <li>Online Store Development</li>
+            <li>Payment Gateway Integration</li>
+            <li>Inventory Management Systems</li>
+          </ul>
+        </article>
+        
+        <article class="card">
+          <div class="icon">☁️</div>
+          <h3>Cloud Services</h3>
+          <p>Scalable cloud solutions for businesses of all sizes</p>
+          <ul class="service-list">
+            <li>Cloud Migration</li>
+            <li>Server Management</li>
+            <li>Data Backup Solutions</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section cta-section">
+    <div class="container cta-grid">
+      <div>
+        <h2>GET A FREE CONSULTATION!</h2>
+        <p>Reach out to us for a detailed discussion about your project requirements and how we can help your business grow in the digital space.</p>
+        <a href="tel:9997511928" class="phone-link">Call: 9997511928</a>
+      </div>
+      <div>
+        <p>Our team of experts is ready to understand your needs and provide tailored solutions that drive results. From initial concept to final implementation, we're with you every step of the way.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="section">
+    <div class="container">
+      <div style="text-align:center">
+        <h2>Our <span style="color:var(--brand)">Process</span></h2>
+        <p class="sub">We follow a structured approach to ensure project success</p>
+      </div>
+      
+      <div class="process-cards">
+        <article class="process-card">
+          <div class="process-number">1</div>
+          <h3>Research & Discovery</h3>
+          <p>We begin by thoroughly understanding your business, goals, and target audience to create effective strategies.</p>
+        </article>
+        
+        <article class="process-card">
+          <div class="process-number">2</div>
+          <h3>Planning & Strategy</h3>
+          <p>We develop a comprehensive plan outlining the project scope, timeline, and deliverables.</p>
+        </article>
+        
+        <article class="process-card">
+          <div class="process-number">3</div>
+          <h3>Execution & Implementation</h3>
+          <p>Our skilled team brings your project to life with attention to detail and quality standards.</p>
+        </article>
+        
+        <article class="process-card">
+          <div class="process-number">4</div>
+          <h3>Testing & Quality Assurance</h3>
+          <p>We rigorously test all deliverables to ensure they meet performance and functionality requirements.</p>
+        </article>
+        
+        <article class="process-card">
+          <div class="process-number">5</div>
+          <h3>Deployment & Launch</h3>
+          <p>We manage the complete deployment process for a smooth go-live experience.</p>
+        </article>
+        
+        <article class="process-card">
+          <div class="process-number">6</div>
+          <h3>Support & Maintenance</h3>
+          <p>We provide ongoing support to ensure your digital solutions continue to perform optimally.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="container" style="text-align:center; background:var(--soft); padding:40px; border-radius:var(--radius); border:1px solid var(--border)">
+      <h2>Ready to start your project?</h2>
+      <p class="sub" style="margin-bottom:24px">Let's discuss how we can help you achieve your business goals</p>
+      <a href="contactus.html" class="btn btn-primary" style="padding:14px 28px; border-radius:14px; background:var(--brand); color:white; font-weight:700; display:inline-block">MAKE APPOINTMENT</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <div class="logo" aria-hidden="true">
+            <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:70px; height:70px"/>
+          </div>
+          <div class="brand-name">TechXBharat</div>
+        </div>
+        <p class="sub">Building modern, inclusive solutions for a billion Indians.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="aboutus.html">About us</a><br>
+        <a href="aboutus.html">Careers</a><br>
+        <a href="aboutus.html">Team</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="service.html">Web Development</a><br>
+        <a href="service.html">App Development</a><br>
+        <a href="service.html">Digital Marketing</a>
+      </div>
+      <div>
+        <h4>Contact Information</h4>
+        <p style="color:var(--muted); margin:0">Feel free to contact & reach us!</p>
+        <p style="color:var(--muted); margin:8px 0">+91 9997511928</p>
+        <p style="color:var(--muted); margin:0">techxbharat52@gmail.com</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <small>© <span id="year"></span> TechXBharat. All rights reserved.</small>
+      <small>Made with ❤️ and ☕ in India</small>
+      <small><a href="#">Privacy</a> · <a href="#">Terms</a></small>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', ()=>{
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Animation on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ 
+          e.target.style.transform='translateY(0)'; 
+          e.target.style.opacity='1'; 
+          observer.unobserve(e.target); 
+        }
+      })
+    }, {threshold:.08});
+    
+    document.querySelectorAll('.card, .process-card').forEach(el=>{
+      el.style.opacity='0'; 
+      el.style.transform='translateY(12px)'; 
+      el.style.transition='all .5s ease'; 
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

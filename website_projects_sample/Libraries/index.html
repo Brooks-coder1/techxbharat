@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSTUDY - Best Platform to Empower Skills</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for use in the body -->
+    <script type="module" src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Custom Colors based on the design */
+        :root {
+            --color-primary-dark: #0B1F4F;
+            --color-indigo: #6366F1;
+            --color-accent-yellow: #FFC72C;
+            --color-soft-purple: #F5F3FF;
+            --color-teal: #14B8A6; /* For some accents */
+        }
+
+        /* Set Inter font globally */
+        * { font-family: 'Inter', sans-serif; }
+
+        /* Custom utility classes */
+        .bg-primary-dark { background-color: var(--color-primary-dark); }
+        .text-primary-dark { color: var(--color-primary-dark); }
+        .bg-soft-purple { background-color: var(--color-soft-purple); }
+        .bg-accent-yellow { background-color: var(--color-accent-yellow); }
+        .text-indigo-custom { color: var(--color-indigo); }
+        .bg-indigo-custom { background-color: var(--color-indigo); }
+        .text-teal-custom { color: var(--color-teal); }
+
+        /* COOL ANIMATION: Floating Effect */
+        @keyframes float {
+            0% { transform: translatey(0px) rotate(1deg); }
+            50% { transform: translatey(-10px) rotate(-1deg); }
+            100% { transform: translatey(0px) rotate(1deg); }
+        }
+
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Hover Effect for Cards */
+        .card-hover-effect {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-indigo-custom text-white text-center py-2 text-sm font-medium">
+        Your learning journey begins here - now with an exclusive discount! <span class="underline font-bold">Hurry, offer ends soon!</span>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <span class="text-3xl font-extrabold text-primary-dark tracking-tighter">UP<span class="text-indigo-custom">STUDY</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#" class="text-indigo-custom border-b-2 border-indigo-custom pb-1">Home</a>
+                    <a href="#" class="text-primary-dark hover:text-indigo-custom">Courses</a>
+                    <a href="#" class="text-primary-dark hover:text-indigo-custom">Pages</a>
+                    <a href="#" class="text-primary-dark hover:text-indigo-custom">Shop</a>
+                    <a href="#" class="text-primary-dark hover:text-indigo-custom">Blog</a>
+                    <a href="#" class="text-primary-dark hover:text-indigo-custom">Contact</a>
+                </nav>
+
+                <!-- Actions -->
+
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden p-2 rounded-full hover:bg-gray-100 text-primary-dark">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="relative pt-12 pb-24 bg-soft-purple overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Content -->
+                    <div class="z-10">
+                        <p class="text-indigo-custom font-semibold uppercase text-sm mb-3 flex items-center">
+                            <i data-lucide="zap" class="w-4 h-4 mr-2 fill-indigo-100"></i>
+                            Learn From 20,000+ Quality Courses
+                        </p>
+                        <h1 class="text-6xl md:text-7xl font-extrabold leading-tight text-primary-dark mb-6">
+                            Best to Platform <br class="hidden lg:block"> Empower Knowledge
+                        </h1>
+                        <p class="text-gray-500 text-lg mb-8 max-w-md">
+                            Start Your Education Journey, For a Better Future.
+                        </p>
+                        <a href="#" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-indigo-custom hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                            Start Learning Now
+                        </a>
+                        <div class="mt-8 flex items-center space-x-4 text-sm text-gray-500">
+                             <!-- Dot/Shape elements from the design -->
+                            <span class="w-3 h-3 bg-accent-yellow rounded-full"></span>
+                            <span class="w-3 h-3 bg-teal-custom rounded-full"></span>
+                            <span class="w-3 h-3 bg-indigo-custom rounded-full"></span>
+                            <span>Short Education Journey, For a Better Future</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Visual / Image Section -->
+                    <div class="relative flex justify-center items-center lg:justify-end mt-12 lg:mt-0">
+                        <!-- Main image placeholder (A student reading a book) -->
+                        <div class="relative w-full max-w-lg float-element p-4 bg-white rounded-xl shadow-2xl">
+                            <!-- Placeholder Image (replace with actual image) -->
+                            <img src="https://placehold.co/600x400/0B1F4F/FFFFFF?text=Student+Reading" alt="A young man reading a book, representing learning." class="w-full h-auto object-cover rounded-lg shadow-lg">
+                            
+                            <!-- Floating Stats Card -->
+                            <div id="stats-card" class="absolute -bottom-6 left-1/2 -translate-x-1/2 md:top-1/4 md:left-0 md:translate-x-0 bg-white p-4 rounded-xl shadow-2xl float-element z-20 w-48 text-center" style="--tw-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+                                <div class="flex justify-center mb-2">
+                                    <i data-lucide="users" class="w-6 h-6 text-accent-yellow fill-accent-yellow/30"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-primary-dark mb-1">
+                                    <span id="student-count">0</span>K+
+                                </div>
+                                <p class="text-sm text-gray-500">Total Enrolled Students</p>
+                            </div>
+                            
+                            <!-- Small floating icon 1 -->
+                            <div class="absolute top-4 right-4 bg-teal-custom p-2 rounded-full text-white float-element" style="animation-delay: 1s; width: 30px; height: 30px; display: flex; justify-content: center; align-items: center;">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                            </div>
+                             <!-- Small floating icon 2 -->
+                            <div class="absolute bottom-1/4 -right-4 bg-accent-yellow p-2 rounded-full text-primary-dark float-element" style="animation-delay: 2s; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center;">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Background Decoration (Red Square from design) -->
+            <div class="absolute top-20 left-1/4 w-4 h-4 bg-red-500 transform rotate-45 z-0 hidden sm:block"></div>
+        </section>
+
+        <!-- 2. Top Categories Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <h2 class="text-4xl font-extrabold text-center text-primary-dark mb-12">Top Categories</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+                <!-- Category Card Template -->
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-soft-purple rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="calculator" class="w-6 h-6 text-indigo-custom mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">Mathematics</p>
+                </div>
+                
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-yellow-100 rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="lightbulb" class="w-6 h-6 text-red-500 mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">Idea Generate</p>
+                </div>
+
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-blue-100 rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="flask-round" class="w-6 h-6 text-teal-custom mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">Chemistry</p>
+                </div>
+
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-orange-100 rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="briefcase" class="w-6 h-6 text-orange-500 mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">Business Analysis</p>
+                </div>
+
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-yellow-100 rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="code" class="w-6 h-6 text-yellow-600 mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">Development</p>
+                </div>
+                
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-soft-purple rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="mail" class="w-6 h-6 text-purple-600 mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">Email Marketing</p>
+                </div>
+
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-red-100 rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="graduation-cap" class="w-6 h-6 text-red-600 mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">Arestogogy</p>
+                </div>
+
+                <div class="category-card card-hover-effect flex flex-col items-center justify-center p-4 bg-teal-100 rounded-xl cursor-pointer text-center h-28">
+                    <i data-lucide="cpu" class="w-6 h-6 text-teal-600 mb-1"></i>
+                    <p class="text-sm font-medium text-primary-dark">IT / Technology</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Callout Sections -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Expert Teacher Card -->
+                <div class="relative p-8 rounded-xl bg-soft-purple shadow-xl overflow-hidden card-hover-effect">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-custom opacity-10 rounded-full transform translate-x-1/3 -translate-y-1/3"></div>
+                    <div class="relative z-10">
+                        <p class="text-sm text-gray-500 mb-2">Learn together with</p>
+                        <h3 class="text-3xl font-extrabold text-primary-dark mb-4 max-w-sm">
+                            Expert <span class="text-indigo-custom">Teacher</span>
+                        </h3>
+                        <p class="text-gray-600 mb-6 max-w-xs">
+                            If you've been researching exactly what skill you want to learn.
+                        </p>
+                        <a href="#" class="inline-block px-6 py-2 border border-indigo-custom text-indigo-custom text-sm font-medium rounded-full hover:bg-indigo-custom hover:text-white transition duration-300">
+                            View All Courses
+                        </a>
+                    </div>
+                    <!-- Image Placeholder for Teacher -->
+                    <div class="absolute bottom-0 right-0 w-40 h-full opacity-90 hidden sm:block">
+                        <img src="https://placehold.co/150x200/6366F1/FFFFFF?text=Expert+Teacher" alt="Expert Teacher" class="w-full h-full object-cover rounded-tr-xl">
+                    </div>
+                </div>
+
+                <!-- For Individuals Card -->
+                <div class="relative p-8 rounded-xl bg-teal-50 shadow-xl overflow-hidden card-hover-effect">
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-teal-custom opacity-10 rounded-full transform -translate-x-1/3 translate-y-1/3"></div>
+                    <div class="relative z-10">
+                        <p class="text-sm text-gray-500 mb-2">Get the skills</p>
+                        <h3 class="text-3xl font-extrabold text-primary-dark mb-4 max-w-sm">
+                            For <span class="text-teal-custom">Individuals</span>
+                        </h3>
+                        <p class="text-gray-600 mb-6 max-w-xs">
+                            If you've been researching exactly what skill you want to learn.
+                        </p>
+                        <a href="#" class="inline-block px-6 py-2 border border-teal-custom text-teal-custom text-sm font-medium rounded-full hover:bg-teal-custom hover:text-white transition duration-300">
+                            Find Your Course
+                        </a>
+                    </div>
+                    <!-- Image Placeholder for Individuals -->
+                    <div class="absolute bottom-0 right-0 w-40 h-full opacity-90 hidden sm:block">
+                        <img src="https://placehold.co/150x200/14B8A6/FFFFFF?text=Individuals" alt="Individuals Learning" class="w-full h-full object-cover rounded-tr-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Popular Courses Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-4xl font-extrabold text-primary-dark">Popular Courses</h2>
+                <a href="#" class="text-indigo-custom font-semibold text-sm hover:underline">View All Courses</a>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Course Card Template -->
+                <div class="course-card card-hover-effect bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    <!-- Image/Category Badge -->
+                    <div class="relative h-48">
+                        <img src="https://placehold.co/400x250/0B1F4F/FFFFFF?text=Development" alt="Course Thumbnail" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Development</span>
+                        <div class="absolute bottom-3 left-3 flex items-center space-x-2 text-white text-xs font-medium">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="user" class="w-3 h-3"></i>
+                                <span>Lois Vaughn</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Content -->
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-primary-dark mb-2">Therapeutic Approaches in Education</h3>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="book-open" class="w-4 h-4 text-indigo-custom"></i>
+                                <span>14 Lessons</span>
+                            </div>
+                            <div class="text-green-500 font-bold">Free</div>
+                        </div>
+                        <a href="#" class="text-sm text-indigo-custom font-medium hover:underline">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="course-card card-hover-effect bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="relative h-48">
+                        <img src="https://placehold.co/400x250/6366F1/FFFFFF?text=Language" alt="Course Thumbnail" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-teal-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Language</span>
+                        <div class="absolute bottom-3 left-3 flex items-center space-x-2 text-white text-xs font-medium">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="user" class="w-3 h-3"></i>
+                                <span>Mark Evans</span>
+                            </div>
+                             <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-primary-dark mb-2">Building Chatbots with Python (Full Stack)</h3>
+                        <div class="flex items-center justify-between text-sm mb-4">
+                            <div class="flex items-center space-x-1 text-gray-500">
+                                <i data-lucide="book-open" class="w-4 h-4 text-indigo-custom"></i>
+                                <span>17 Lessons</span>
+                            </div>
+                            <div class="font-bold">
+                                <span class="text-gray-400 line-through mr-1 text-xs">$59</span>
+                                <span class="text-red-500">$29</span>
+                            </div>
+                        </div>
+                        <a href="#" class="text-sm text-indigo-custom font-medium hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="course-card card-hover-effect bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="relative h-48">
+                        <img src="https://placehold.co/400x250/FFC72C/0B1F4F?text=Mobile+App" alt="Course Thumbnail" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-indigo-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Development</span>
+                        <div class="absolute bottom-3 left-3 flex items-center space-x-2 text-white text-xs font-medium">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="user" class="w-3 h-3"></i>
+                                <span>James Foster</span>
+                            </div>
+                             <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
+                                <span>4.2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-primary-dark mb-2">Mobile App Development using Flutter</h3>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="book-open" class="w-4 h-4 text-indigo-custom"></i>
+                                <span>21 Lessons</span>
+                            </div>
+                            <div class="text-green-500 font-bold">Free</div>
+                        </div>
+                        <a href="#" class="text-sm text-indigo-custom font-medium hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="course-card card-hover-effect bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                    <div class="relative h-48">
+                        <img src="https://placehold.co/400x250/14B8A6/FFFFFF?text=Fitness" alt="Course Thumbnail" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-yellow-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Fitness</span>
+                        <div class="absolute bottom-3 left-3 flex items-center space-x-2 text-white text-xs font-medium">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="user" class="w-3 h-3"></i>
+                                <span>David Carter</span>
+                            </div>
+                             <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-primary-dark mb-2">30-Day Fitness Challenge, Get Fit Fast</h3>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="book-open" class="w-4 h-4 text-indigo-custom"></i>
+                                <span>20 Lessons</span>
+                            </div>
+                            <div class="text-green-500 font-bold">$129</div>
+                        </div>
+                        <a href="#" class="text-sm text-indigo-custom font-medium hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Repeating the section footer button as seen in the design -->
+                <div class="lg:col-span-4 flex justify-end mt-4">
+                    <a href="#" class="text-indigo-custom font-semibold text-sm hover:underline border border-gray-300 px-4 py-2 rounded-full hidden sm:block">View All Courses</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Detailed Footer Section (UPDATED) -->
+        <footer class="bg-primary-dark text-white pt-16 mt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-700 pb-10">
+                    
+                    <!-- Column 1: Logo and Description -->
+                    <div>
+                        <span class="text-3xl font-extrabold text-white tracking-tighter">UP<span class="text-indigo-custom">STUDY</span></span>
+                        <p class="mt-4 text-sm text-gray-400 leading-relaxed max-w-xs">
+                            The best platform to empower your skills and start your education journey for a better future.
+                        </p>
+                        <!-- Social Icons -->
+                        <div class="flex space-x-3 mt-6">
+                            <a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">
+                                <i data-lucide="facebook" class="w-5 h-5 fill-current"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">
+                                <i data-lucide="twitter" class="w-5 h-5 fill-current"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">
+                                <i data-lucide="linkedin" class="w-5 h-5 fill-current"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">
+                                <i data-lucide="instagram" class="w-5 h-5 fill-current"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Company Links -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-6 text-white">Company</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">About Us</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Careers</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Blog</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Partnerships</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Pricing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Quick Links / Courses -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-6 text-white">Quick Links</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Web Development</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Marketing Strategy</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Data Science</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Mathematics</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-indigo-custom transition duration-300">Fitness & Health</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Contact Info -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-6 text-white">Get In Touch</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-start">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-indigo-custom mr-3 mt-1 flex-shrink-0"></i>
+                                <span class="text-gray-400">Neh neerh brijghat, hapur, India </span>
+                            </li>
+                            <li class="flex items-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-indigo-custom mr-3"></i>
+                                <a href="techxbharat52@gmail.com" class="text-gray-400 hover:text-indigo-custom transition duration-300">techxbharat52@gmail.com</a>
+                            </li>
+                            <li class="flex items-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-indigo-custom mr-3"></i>
+                                <a href="tel:+91 9997511928" class="text-gray-400 hover:text-indigo-custom transition duration-300">+91 9997511928</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Copyright Bar -->
+                <div class="py-6 text-center text-sm text-gray-500">
+                    <a href="http://www.techxbharat.rf.gd/" class="hover:text-indigo-custom transition duration-300">Made with and by TechXbharat</a><br>
+                    &copy; 2025 UPSTUDY. All rights reserved. | design with <span class="text-red-500">&hearts;</span> TechXbharat
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // JS for the "Cool Animation" - Counting up the student numbers
+        function animateCounter(elementId, targetValue, duration) {
+            const element = document.getElementById(elementId);
+            let start = 0;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = timestamp - startTime;
+                const current = Math.min(progress / duration, 1);
+                
+                element.innerText = Math.floor(current * targetValue);
+
+                if (current < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    // Ensure it hits the exact target
+                    element.innerText = targetValue;
+                }
+            }
+
+            // Start animation when the page loads
+            window.requestAnimationFrame(step);
+        }
+
+        window.onload = function() {
+            // Target is 100K+
+            animateCounter('student-count', 100, 1500); // Animate to 100 over 1.5 seconds
+
+            // Initialize Lucide Icons after the DOM is loaded
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                lucide.createIcons();
+            }
+        };
+    </script>
+</body>
+</html>

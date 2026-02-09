@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - TechZ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/techz-logo.png" alt="TechZ Logo">
+                TechZ
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+                <li>
+                    <a href="#" id="cart-icon" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count" class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+            <button id="mobile-menu-toggle" class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="products">
+            <div class="container">
+                <h1 class="section-title">Our Products</h1>
+                
+                <div class="shop-controls">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search products...">
+                    </div>
+                    <select id="filter-dropdown" class="filter-dropdown">
+                        <option value="all">All Categories</option>
+                        <option value="laptops">Laptops</option>
+                        <option value="audio">Audio</option>
+                        <option value="wearables">Wearables</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                
+                <div class="product-grid">
+                    <div class="product-card reveal" data-category="laptops">
+                        <div class="product-image">
+                            <img src="assets/product1.jpg" alt="TechZ Pro Laptop">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ Pro Laptop</h3>
+                            <div class="product-price">$1,299.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product1', 'TechZ Pro Laptop', 1299.99, 'assets/product1.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product1">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal" data-category="audio">
+                        <div class="product-image">
+                            <img src="assets/product2.jpg" alt="TechZ Wireless Earbuds">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ Wireless Earbuds</h3>
+                            <div class="product-price">$199.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product2', 'TechZ Wireless Earbuds', 199.99, 'assets/product2.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product2">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal" data-category="wearables">
+                        <div class="product-image">
+                            <img src="assets/product3.jpg" alt="TechZ Smartwatch">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ Smartwatch</h3>
+                            <div class="product-price">$349.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product3', 'TechZ Smartwatch', 349.99, 'assets/product3.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product3">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal" data-category="accessories">
+                        <div class="product-image">
+                            <img src="assets/product4.jpg" alt="TechZ 4K Webcam">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ 4K Webcam</h3>
+                            <div class="product-price">$149.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product4', 'TechZ 4K Webcam', 149.99, 'assets/product4.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product4">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal" data-category="accessories">
+                        <div class="product-image">
+                            <img src="assets/product5.jpg" alt="TechZ Mechanical Keyboard">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ Mechanical Keyboard</h3>
+                            <div class="product-price">$179.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product5', 'TechZ Mechanical Keyboard', 179.99, 'assets/product5.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product5">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal" data-category="accessories">
+                        <div class="product-image">
+                            <img src="assets/product6.jpg" alt="TechZ Portable SSD">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ Portable SSD</h3>
+                            <div class="product-price">$249.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product6', 'TechZ Portable SSD', 249.99, 'assets/product6.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product6">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal" data-category="accessories">
+                        <div class="product-image">
+                            <img src="assets/product7.jpg" alt="TechZ Wireless Mouse">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ Wireless Mouse</h3>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product7', 'TechZ Wireless Mouse', 79.99, 'assets/product7.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product7">View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card reveal" data-category="accessories">
+                        <div class="product-image">
+                            <img src="assets/product8.jpg" alt="TechZ USB-C Hub">
+                        </div>
+                        <div class="product-info">
+                            <h3>TechZ USB-C Hub</h3>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-actions">
+                                <button class="btn btn-small" onclick="addToCart('product8', 'TechZ USB-C Hub', 89.99, 'assets/product8.jpg')">Add to Cart</button>
+                                <button class="btn btn-small view-btn" data-product-id="product8">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TechZ</h3>
+                    <p>We make tech come alive with innovative products that blend cutting-edge technology with stunning design.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="shop.html">Laptops</a></li>
+                        <li><a href="shop.html">Audio</a></li>
+                        <li><a href="shop.html">Wearables</a></li>
+                        <li><a href="shop.html">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/tech_ze/" target="_blank" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechZ. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Cart</h2>
+                <button id="close-modal" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items" class="cart-items">
+                    <!-- Cart items will be dynamically added here -->
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total">Total: $<span id="cart-total">0</span></div>
+                    <button class="checkout-btn">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-detail-modal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Product Details</h2>
+                <button id="close-detail-modal" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="product-detail-content" style="display: flex; gap: 30px;">
+                <!-- Product details will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>

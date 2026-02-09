@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us — TechXBharat</title>
+  <meta name="author" content="TechXBharat" />
+  <link rel="icon" href="E:\me\TechXBharat\images\TechXBharat.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --soft:#f8fafc;
+      --brand:#f97316; --brand-dark:#ea580c; --brand-ghost:#fff3e9; --card:#ffffff;
+      --radius:20px; --shadow:0 12px 30px rgba(2,8,23,.08); --shadow-lg:0 30px 60px rgba(2,8,23,.10);
+      --container:1160px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; display:flex; flex-direction:column;}
+    body{font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg);}
+    img{max-width:100%; display:block}
+    a{text-decoration:none; color:inherit}
+    main{flex:1;}
+    .container{width:min(var(--container), 92vw); margin-inline:auto}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(12px); background:rgba(255,255,255,.85); border-bottom:1px solid var(--border); z-index:40}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand-name{font-family:"Space Grotesk", Inter, sans-serif; font-weight:700; letter-spacing:.2px; font-size:24px; color:var(--brand-dark)}
+    .nav-links{display:flex; gap:22px; align-items:center}
+    .nav-links a{color:var(--muted); font-weight:600; position:relative}
+    .nav-links a.active::after, .nav-links a:hover::after{
+      content:''; position:absolute; width:100%; height:2px; background:var(--brand); bottom:-6px; left:0; border-radius:2px;
+    }
+    .nav-cta{padding:10px 16px; border-radius:14px; background:var(--brand); color:white; font-weight:700; box-shadow:var(--shadow); transition:all .3s ease}
+    .nav-cta:hover{background:var(--brand-dark); transform:translateY(-2px)}
+    .menu-btn{display:none; border:1px solid var(--border); padding:10px 12px; border-radius:10px; background:white; cursor:pointer}
+
+    /* Mobile menu */
+    .mobile{display:none; border-top:1px solid var(--border);}
+    .mobile a{display:block; padding:14px 4px; color:var(--muted); font-weight:600}
+    .mobile a:hover{color:var(--brand)}
+
+    /* Hero */
+    .hero{padding:64px 0 32px; background:linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('images/contact-bg.webp') center/cover no-repeat; border-radius:var(--radius); text-align:center}
+    .hero h1{font-family:"Space Grotesk", Inter, sans-serif; font-size:48px; margin:0; color:var(--ink)}
+    .hero p{color:var(--muted); margin-top:12px; font-size:18px}
+
+    /* Contact section */
+    .section{padding:64px 0}
+    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:var(--shadow-lg); text-align:center}
+    .card i{font-size:28px; color:var(--brand); margin-bottom:14px}
+    .card h3{margin:10px 0; font-size:20px; color:var(--brand-dark)}
+    .card p{margin:0; color:var(--muted)}
+
+    /* Contact form */
+    form{display:grid; gap:18px; max-width:720px; margin-inline:auto}
+    input, textarea{padding:14px 16px; border:1px solid var(--border); border-radius:14px; font-size:16px; font-family:inherit}
+    textarea{min-height:140px; resize:vertical}
+    button{padding:14px 20px; border:none; border-radius:14px; background:var(--brand); color:white; font-weight:700; cursor:pointer; transition:.3s}
+    button:hover{background:var(--brand-dark)}
+
+    /* Map */
+    .map{margin-top:48px; border-radius:20px; overflow:hidden; box-shadow:var(--shadow-lg)}
+
+    /* Footer */
+    footer{padding:40px 0 20px; background:#fff; border-top:1px solid var(--border)}
+    .foot-grid{display:grid; grid-template-columns: 1.1fr .9fr .9fr .9fr; gap:18px}
+    footer h4{margin:0 0 10px}
+    footer a{color:var(--muted)}
+
+    /* Responsive */
+    @media(max-width:1080px){.cards{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:720px){.nav-links{display:none}.menu-btn{display:inline-grid}.cards{grid-template-columns:1fr}.hero h1{font-size:36px}}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:60px; height:60px; border-radius:12px"/>
+        <div class="brand-name">TechXBharat</div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About us</a>
+        <a href="service.html">Services</a>
+        <a class="active" href="contactus.html">Contact us</a>
+        <a href="blog.html">Blog</a>
+        <a class="nav-cta" href="signup.html">Sign up</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+    <div class="container mobile" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About us</a>
+      <a href="service.html">Services</a>
+      <a class="active" href="contactus.html">Contact us</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cta" href="signup.html" style="margin:8px 0 14px">Get a Quote</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Contact with <span style="color:var(--brand)">TechXBharat</span></h1>
+        <p>We’re here to help you build your digital future. Let’s connect!</p>
+      </div>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="section">
+      <div class="container cards">
+        <div class="card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Address</h3>
+          <p>Neh Neerh Parisar Q43C+77, Allabuxpur, Uttar Pradesh 245205, India</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-phone"></i>
+          <h3>Phone</h3>
+          <p>+91 9997511928</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-envelope"></i>
+          <h3>Email</h3>
+          <p>techxbharat52@gmail.com</p>
+        </div>
+      </div>
+
+     <!-- Contact Form -->
+<div class="container">
+  <form action="app_mail.py" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <input type="text" name="subject" placeholder="Subject" required>
+    <input type="text" name="occupation" placeholder="Occupation" required>
+    <textarea name="message" placeholder="Write what you can do with us?" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+      <!-- Map -->
+      <div class="container map" style="margin-top:40px;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2919.450641926566!2d78.11813807457777!3d28.753138678595306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390b7103f8468ff7%3A0x49a7bd78f6d09a4d!2sNeh%20neerh%20campus!5e0!3m2!1sen!2sin!4v1757255771906!5m2!1sen!2sin" 
+          width="100%" 
+          height="400" 
+          style="border:0; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <div class="logo" aria-hidden="true">
+            <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:70px; height:70px"/>
+              
+        </div>
+          <div class="brand-name">TechXBharat</div>
+        </div>
+        <p class="sub">Building modern, inclusive solutions for a billion Indians.</p>
+        <div class="social-links" style="display:flex; gap:14px; margin-top:12px;">
+  <a aria-label="Twitter" href="#" class="social-icon twitter">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.38 8.59 8.59 0 01-2.72 1.04 4.28 4.28 0 00-7.29 3.9A12.14 12.14 0 013 4.9a4.28 4.28 0 001.32 5.71 4.23 4.23 0 01-1.94-.54v.05c0 2.07 1.47 3.8 3.43 4.19a4.29 4.29 0 01-1.93.07c.54 1.7 2.12 2.94 3.98 2.97a8.6 8.6 0 01-5.33 1.84c-.35 0-.7-.02-1.05-.06a12.14 12.14 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2l-.01-.56A8.67 8.67 0 0024 4.56a8.51 8.51 0 01-2.54.7z"/>
+    </svg>
+  </a>
+  <a aria-label="Facebook" href="#" class="social-icon facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22.676 0H1.326C.594 0 0 .593 0 1.326v21.348C0 23.407.594 24 1.326 24h11.498v-9.293H9.692V11.01h3.132V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.098 2.795.142v3.24h-1.917c-1.505 0-1.796.715-1.796 1.764v2.314h3.587l-.467 3.697h-3.12V24h6.116c.73 0 1.324-.593 1.324-1.326V1.326C24 .593 23.406 0 22.676 0"/>
+    </svg>
+  </a>
+  <a aria-label="Instagram" href="#" class="social-icon instagram">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.056 1.97.246 2.43.414.59.215 1.01.47 1.45.91.44.44.695.86.91 1.45.168.46.358 1.26.414 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.246 1.97-.414 2.43-.215.59-.47 1.01-.91 1.45-.44.44-.86.695-1.45.91-.46.168-1.26.358-2.43.414-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.246-2.43-.414-.59-.215-1.01-.47-1.45-.91-.44-.44-.695-.86-.91-1.45-.168-.46-.358-1.26-.414-2.43C2.212 15.784 2.2 15.4 2.2 12s.012-3.584.07-4.85c.056-1.17.246-1.97.414-2.43.215-.59.47-1.01.91-1.45.44-.44.86-.695 1.45-.91.46-.168 1.26-.358 2.43-.414C8.416 2.212 8.8 2.2 12 2.2M12 0C8.735 0 8.332.013 7.052.07 5.773.127 4.717.326 3.89.63 3.034.94 2.328 1.367 1.62 2.074.913 2.782.486 3.488.176 4.344.872 5.17 1.07 6.227 1.128 7.507.186 8.788.174 9.19.174 12s.012 3.212.07 4.492c.057 1.28.256 2.336.56 3.163.31.856.737 1.562 1.444 2.27.707.707 1.413 1.134 2.27 1.444.827.304 1.883.503 3.163.56C8.788 23.814 9.19 23.826 12 23.826s3.212-.012 4.492-.07c1.28-.057 2.336-.256 3.163-.56.856-.31 1.562-.737 2.27-1.444.707-.707 1.134-1.413 1.444-2.27.304-.827.503-1.883.56-3.163.058-1.28.07-1.683.07-4.492s-.012-3.212-.07-4.492c-.057-1.28-.256-2.336-.56-3.163-.31-.856-.737-1.562-1.444-2.27C20.2 1.367 19.494.94 18.638.63c-.827-.304-1.883-.503-3.163-.56C15.212.013 14.81 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/>
+    </svg>
+  </a>
+</div>
+<style>
+    .social-links .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #333;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-links .social-icon:hover {
+  background: var(--brand);
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+</style>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="aboutus.html">About</a><br>
+        <a href="aboutus.html">Careers</a><br>
+        <a href="aboutus.html">Team</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="service.html">Design</a><br>
+        <a href="service.html">Development</a><br>
+        <a href="service.html">Marketing</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="blog.html">Blog</a><br>
+        <a href="blog.html">Case Studies</a><br>
+        <a href="blog.html">Support</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <small>© <span id="year"></span> TechXBharat. All rights reserved.</small>
+      <small><span id="year"></span> Made with ❤️ and ☕ in India</small>
+      <small><a href="#">Privacy</a> · <a href="#">Terms</a></small>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', ()=>{mobileMenu.style.display = mobileMenu.style.display==='block'?'none':'block'});
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

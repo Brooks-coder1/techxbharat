@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms & Privacy | TechXBharat</title>
+  <meta name="author" content="TechXBharat" />
+  <link rel="icon" href="E:\me\TechXBharat\images\TechXBharat.png" type="image/x-icon">
+  <meta name="description" content="TechXBharat is a premium digital agency crafting modern, Bharat-first solutions: strategy, marketing, design, and engineering." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#0f172a;           /* slate-900 */
+      --muted:#475569;         /* slate-600 */
+      --border:#e2e8f0;        /* slate-200 */
+      --soft:#f8fafc;          /* slate-50 */
+      --brand:#f97316;         /* orange-500 */
+      --brand-dark:#ea580c;    /* orange-600 */
+      --brand-ghost:#fff3e9;   /* light orange */
+      --card:#ffffff;
+      --radius:18px;
+      --shadow:0 12px 30px rgba(2,8,23,.08);
+      --shadow-lg:0 30px 60px rgba(2,8,23,.10);
+      --container:1160px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg);}
+    img{max-width:100%; display:block}
+    a{text-decoration:none; color:inherit}
+    .container{width:min(var(--container), 92vw); margin-inline:auto}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:saturate(160%) blur(8px); background:rgba(255,255,255,.7); border-bottom:1px solid var(--border); z-index:40}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+
+    .brand-name{font-family:"Space Grotesk", Inter, sans-serif; font-weight:700; letter-spacing:.2px}
+    .nav-links{display:flex; gap:22px; align-items:center}
+    .nav-links a{color:var(--muted); font-weight:600}
+    .nav-links a.active, .nav-links a:hover{color:var(--brand)}
+    .nav-cta{padding:10px 16px; border-radius:12px; background:var(--brand); color:rgb(255, 255, 255); font-weight:700; box-shadow:var(--shadow)}
+    .nav-cta:hover{background:var(--brand-dark)}
+    .menu-btn{display:none; border:1px solid var(--border); padding:10px 12px; border-radius:10px; background:white}
+
+    /* Mobile menu */
+    .mobile{display:none; border-top:1px solid var(--border);}
+    .mobile a{display:block; padding:14px 4px; color:var(--muted); font-weight:600}
+    .mobile a:hover{color:var(--brand)}
+
+    /* Hero */
+    .hero{padding:64px 0 32px;}
+    .grid-hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:40px; align-items:center}
+    .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:999px; background:var(--soft); border:1px solid var(--border); font-size:12px; color:var(--muted)}
+    h1{font-family:"Space Grotesk", Inter, sans-serif; font-size:52px; line-height:1.08; margin:16px 0 12px; letter-spacing:-.01em}
+    .lead{font-size:18px; color:var(--muted); max-width:58ch}
+    .cta-row{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap}
+    .btn{padding:14px 18px; border-radius:14px; border:1px solid var(--border); background:white; font-weight:700}
+    .btn-primary{background:var(--brand); color:white; border-color:transparent}
+    .btn-primary:hover{background:var(--brand-dark)}
+    .btn-ghost{background:var(--soft)}
+
+    
+   
+
+    /* Services */
+    .section{padding:64px 0}
+    .section h2{font-family:"Space Grotesk", Inter, sans-serif; font-size:34px; margin:0 0 10px}
+    .sub{color:var(--muted); margin-bottom:26px}
+    .cards{display:grid; grid-template-columns:repeat(4, 1fr); gap:18px}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:var(--shadow); transition:transform .15s ease}
+    .card:hover{transform:translateY(-4px)}
+    .icon{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--brand-ghost)}
+    .card h3{margin:14px 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted)}
+
+    /* Steps banner */
+    .steps{background:#fff7ed; border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+    .steps .wrap{display:grid; grid-template-columns: .9fr 1.1fr; gap:36px; align-items:center}
+    .list{display:grid; gap:14px; margin-top:10px}
+    .li{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start}
+    .dot{width:34px; height:34px; border-radius:10px; background:var(--brand-ghost); display:grid; place-items:center; font-weight:800; color:var(--brand)}
+
+    /* About */
+    .about .wrap{display:grid; grid-template-columns: 1.1fr .9fr; gap:36px; align-items:center}
+
+
+    /* Testimonials */
+    .slider{position:relative}
+    .rail{display:flex; gap:16px; overflow:hidden; scroll-behavior:smooth}
+    .testimonial{min-width:320px; max-width:360px; flex:0 0 auto; background:white; border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:var(--shadow)}
+    .stars{font-size:14px; color:#f59e0b}
+    .t-head{display:flex; align-items:center; gap:12px; margin-top:12px}
+    .avatar{width:40px; height:40px; border-radius:50%; background:#ffe8d6}
+    .controls{display:flex; gap:8px; position:absolute; right:0; top:-54px}
+    .ctrl{width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:white; display:grid; place-items:center; font-weight:800}
+
+    /* CTA band */
+    .cta{background:linear-gradient(180deg,#fff7ed,#fff); border-top:1px solid var(--border);}
+    .cta .band{display:flex; align-items:center; justify-content:space-between; gap:16px; background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:var(--shadow)}
+
+    /* Footer */
+    footer{padding:40px 0 20px; background:#fff; border-top:1px solid var(--border)}
+    .foot-grid{display:grid; grid-template-columns: 1.1fr .9fr .9fr .9fr; gap:18px}
+    footer h4{margin:0 0 10px}
+    footer a{color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid-hero, .steps .wrap, .about .wrap{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2, 1fr)}
+      .foot-grid{grid-template-columns: 1fr 1fr}
+      .controls{position:static; margin:14px 0 0 auto}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none}
+      .menu-btn{display:inline-grid}
+      .cards{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns: 1fr}
+      h1{font-size:40px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+        <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:70px; height:70px"/>
+        </div>
+        <div class="brand-name">TechXBharat</div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="active" href="index.html">Home</a>
+        <a href="aboutus.html">About us</a>
+        <a href="service.html">Services</a>
+        <a href="contactus.html">Contact us</a>
+        <a href="blog.html">Blog</a>
+        <a class="nav-cta" href="signup.html">Sign up</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open Menu">☰</button>
+    </div>
+    <div class="container mobile" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About us</a>
+      <a href="service.html">Services</a>
+      <a href="contactus.html">Contact us</a>
+      <a href="blog.html">Blog</a>
+      <a class="nav-cta" style="display:inline-block; margin:8px 0 14px" href="signup.html">Sign up</a>
+    </div>
+  </header>
+    <div class="container" style="text-align:center">
+      <h2>Term & Privacy of <span style="color:var(--brand)">TechXBharat</span></h2>
+    </div>
+    <div class="container" style="text-align:left">
+    <p class="sub"  ><b><span style="color:var(--brand)">1.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">2.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">3.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">4.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">5.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">6.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">7.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">8.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">7.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">8.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">9.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">10.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">11.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">12.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">13.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">14.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">15.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">16.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">17.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">18.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">19.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">20.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">21.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">22.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">23.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">24.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">25.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">26.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">27.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">28.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">29.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    <p class="sub"  ><b><span style="color:var(--brand)">30.</span></b> We have the right in which you cannot copy anything of TechXBharat and do not try to hack and scrape the code of our website.</p>
+    </div>
+  </body>
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <div class="logo" aria-hidden="true">
+            <img alt="TechXBharat Logo" src="E:\me\TechXBharat\images\TechXBharat.png" style="width:70px; height:70px"/>
+              
+        </div>
+          <div class="brand-name">TechXBharat</div>
+        </div>
+        <p class="sub">Building modern, inclusive solutions for a billion Indians.</p>
+        <div class="social-links" style="display:flex; gap:14px; margin-top:12px;">
+  <a aria-label="Twitter" href="#" class="social-icon twitter">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.88-2.38 8.59 8.59 0 01-2.72 1.04 4.28 4.28 0 00-7.29 3.9A12.14 12.14 0 013 4.9a4.28 4.28 0 001.32 5.71 4.23 4.23 0 01-1.94-.54v.05c0 2.07 1.47 3.8 3.43 4.19a4.29 4.29 0 01-1.93.07c.54 1.7 2.12 2.94 3.98 2.97a8.6 8.6 0 01-5.33 1.84c-.35 0-.7-.02-1.05-.06a12.14 12.14 0 006.56 1.92c7.88 0 12.2-6.53 12.2-12.2l-.01-.56A8.67 8.67 0 0024 4.56a8.51 8.51 0 01-2.54.7z"/>
+    </svg>
+  </a>
+  <a aria-label="Facebook" href="#" class="social-icon facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22.676 0H1.326C.594 0 0 .593 0 1.326v21.348C0 23.407.594 24 1.326 24h11.498v-9.293H9.692V11.01h3.132V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.098 2.795.142v3.24h-1.917c-1.505 0-1.796.715-1.796 1.764v2.314h3.587l-.467 3.697h-3.12V24h6.116c.73 0 1.324-.593 1.324-1.326V1.326C24 .593 23.406 0 22.676 0"/>
+    </svg>
+  </a>
+  <a aria-label="Instagram" href="#" class="social-icon instagram">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.056 1.97.246 2.43.414.59.215 1.01.47 1.45.91.44.44.695.86.91 1.45.168.46.358 1.26.414 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.246 1.97-.414 2.43-.215.59-.47 1.01-.91 1.45-.44.44-.86.695-1.45.91-.46.168-1.26.358-2.43.414-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.246-2.43-.414-.59-.215-1.01-.47-1.45-.91-.44-.44-.695-.86-.91-1.45-.168-.46-.358-1.26-.414-2.43C2.212 15.784 2.2 15.4 2.2 12s.012-3.584.07-4.85c.056-1.17.246-1.97.414-2.43.215-.59.47-1.01.91-1.45.44-.44.86-.695 1.45-.91.46-.168 1.26-.358 2.43-.414C8.416 2.212 8.8 2.2 12 2.2M12 0C8.735 0 8.332.013 7.052.07 5.773.127 4.717.326 3.89.63 3.034.94 2.328 1.367 1.62 2.074.913 2.782.486 3.488.176 4.344.872 5.17 1.07 6.227 1.128 7.507.186 8.788.174 9.19.174 12s.012 3.212.07 4.492c.057 1.28.256 2.336.56 3.163.31.856.737 1.562 1.444 2.27.707.707 1.413 1.134 2.27 1.444.827.304 1.883.503 3.163.56C8.788 23.814 9.19 23.826 12 23.826s3.212-.012 4.492-.07c1.28-.057 2.336-.256 3.163-.56.856-.31 1.562-.737 2.27-1.444.707-.707 1.134-1.413 1.444-2.27.304-.827.503-1.883.56-3.163.058-1.28.07-1.683.07-4.492s-.012-3.212-.07-4.492c-.057-1.28-.256-2.336-.56-3.163-.31-.856-.737-1.562-1.444-2.27C20.2 1.367 19.494.94 18.638.63c-.827-.304-1.883-.503-3.163-.56C15.212.013 14.81 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/>
+    </svg>
+  </a>
+</div>
+<style>
+    .social-links .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #333;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-links .social-icon:hover {
+  background: var(--brand);
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+</style>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="aboutus.html">About</a><br>
+        <a href="aboutus.html">Careers</a><br>
+        <a href="aboutus.html">Team</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="service.html">Design</a><br>
+        <a href="service.html">Development</a><br>
+        <a href="service.html">Marketing</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="blog.html">Blog</a><br>
+        <a href="blog.html">Case Studies</a><br>
+        <a href="blog.html">Support</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <small>© <span id="year"></span> TechXBharat. All rights reserved.</small>
+      <small><span id="year"></span> Made with ❤️ and ☕ in India</small>
+      <small><a href="terms.html">Privacy</a> · <a href="#">Terms</a></small>
+    </div>
+  </footer>
+
+</html>

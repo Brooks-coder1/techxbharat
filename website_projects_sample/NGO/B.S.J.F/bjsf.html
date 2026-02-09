@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>भारतीय जनता सुरक्षा फाउंडेशन - Indian People's Security Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.85), rgba(185, 28, 28, 0.75)), 
+                        url('https://images.unsplash.com/photo-1514477917009-389c76a8b1f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIvPjwvcGF0ZXJubj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            opacity: 0.5;
+            animation: movePattern 60s linear infinite;
+        }
+        
+        @keyframes movePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #fff, #f87171);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .timeline-dot {
+            position: relative;
+        }
+        
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #dc2626;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: #dc2626;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+        
+        .news-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .news-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .news-card:hover .news-image {
+            transform: scale(1.1);
+        }
+        
+        .news-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        .donate-btn {
+            background: linear-gradient(45deg, #dc2626, #ef4444);
+            transition: all 0.3s ease;
+        }
+        
+        .donate-btn:hover {
+            background: linear-gradient(45deg, #b91c1c, #dc2626);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #dc2626;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .initiative-card {
+            background: linear-gradient(135deg, #fff, #f9fafb);
+            border-left: 4px solid #dc2626;
+            transition: all 0.3s ease;
+        }
+        
+        .initiative-card:hover {
+            border-left: 4px solid #b91c1c;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .event-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .event-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            position: relative;
+        }
+        
+        .quote-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 60px;
+            color: rgba(220, 38, 38, 0.1);
+        }
+        
+        .counter-box {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .counter-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.05), rgba(220, 38, 38, 0.1));
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .counter-box:hover::before {
+            transform: translateY(0);
+        }
+        
+        .counter-box:hover {
+            transform: translateY(-10px);
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        
+        .newsletter-bg {
+            background: linear-gradient(135deg, #b91c1c, #dc2626);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .newsletter-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        .president-card {
+            background: linear-gradient(135deg, #fff, #f9fafb);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .president-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .facility-card {
+            background: linear-gradient(135deg, #f9fafb, #fff);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .social-feed {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-feed:hover {
+            transform: translateY(-5px);
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .donation-tracker {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .certificate-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+        }
+        
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+        
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+        
+        .dark-mode .text-gray-600 {
+            color: #cbd5e0;
+        }
+        
+        .dark-mode .text-gray-700 {
+            color: #e2e8f0;
+        }
+        
+        .dark-mode .bg-gray-50 {
+            background-color: #2d3748;
+        }
+        
+        .dark-mode .bg-gray-100 {
+            background-color: #2d3748;
+        }
+        
+        .dark-mode .bg-red-50 {
+            background-color: #742a2a;
+        }
+        
+        .dark-mode .border-gray-700 {
+            border-color: #4a5568;
+        }
+        
+        .chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        
+        .chat-header {
+            background: #dc2626;
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+        
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .chat-input input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+        }
+        
+        .chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #dc2626;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+        
+        .security-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #10b981;
+            color: white;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        
+        .map-container {
+            height: 400px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-marker {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #dc2626;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .map-marker:hover {
+            transform: scale(1.2);
+        }
+        
+        .language-selector {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 100;
+            min-width: 150px;
+        }
+        
+        .language-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: #4b5563;
+            text-decoration: none;
+        }
+        
+        .language-dropdown a:hover {
+            background: #f3f4f6;
+        }
+        
+        .case-study-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .case-study-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .case-study-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .case-study-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .case-study-card:hover .case-study-image img {
+            transform: scale(1.05);
+        }
+        
+        .case-study-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .case-study-card:hover .case-study-overlay {
+            opacity: 1;
+        }
+        
+        .donor-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .donor-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .donor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .donor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #dc2626;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .leaderboard {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+        
+        .leaderboard-rank {
+            width: 30px;
+            height: 30px;
+            background: #f3f4f6;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .leaderboard-rank.gold {
+            background: #fbbf24;
+            color: white;
+        }
+        
+        .leaderboard-rank.silver {
+            background: #d1d5db;
+            color: white;
+        }
+        
+        .leaderboard-rank.bronze {
+            background: #b45309;
+            color: white;
+        }
+        
+        .leaderboard-info {
+            flex: 1;
+        }
+        
+        .leaderboard-name {
+            font-weight: bold;
+        }
+        
+        .leaderboard-score {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .emergency-form {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+        }
+        
+        .btn-primary {
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #b91c1c;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #dc2626;
+            padding: 10px 20px;
+            border: 1px solid #dc2626;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #fef2f2;
+        }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 20px;
+        }
+        
+        .tab-nav button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #6b7280;
+            transition: color 0.3s ease;
+        }
+        
+        .tab-nav button.active {
+            color: #dc2626;
+            border-bottom: 2px solid #dc2626;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .certificate-preview {
+            background: white;
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .certificate-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .certificate-text {
+            margin-bottom: 20px;
+            color: #4b5563;
+        }
+        
+        .certificate-signature {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .certificate-signature div {
+            text-align: center;
+        }
+        
+        .certificate-signature-line {
+            width: 150px;
+            height: 1px;
+            background: #4b5563;
+            margin: 5px auto;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .document-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .document-icon {
+            width: 50px;
+            height: 50px;
+            background: #fef2f2;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            color: #dc2626;
+        }
+        
+        .document-info {
+            flex: 1;
+        }
+        
+        .document-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .document-description {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .document-download {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .press-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .press-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .press-image {
+            height: 150px;
+            overflow: hidden;
+        }
+        
+        .press-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .press-content {
+            padding: 15px;
+        }
+        
+        .press-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .press-source {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .press-link {
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+
+        .app-preview {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: #dc2626;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 40px;
+        }
+        
+        .app-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .app-description {
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+        
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .app-button {
+            background: #000;
+            color: white;
+            border-radius: 10px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .app-button i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .app-button-text {
+            text-align: left;
+        }
+        
+        .app-button-title {
+            font-size: 12px;
+            font-weight: normal;
+        }
+        
+        .app-button-subtitle {
+            font-weight: bold;
+        }
+        
+        .security-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .security-badge {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .security-badge i {
+            margin-right: 8px;
+            color: #10b981;
+        }
+        
+        .privacy-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .privacy-links a {
+            color: #6b7280;
+            text-decoration: none;
+        }
+        
+        .privacy-links a:hover {
+            color: #dc2626;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-lg z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-red-600 p-2 rounded-full">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">भारतीय जनता सुरक्षा फाउंडेशन</h1>
+                        <p class="text-sm text-gray-600">Indian People's Security Foundation</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-red-600 font-medium">होम</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-red-600 font-medium">हमारे बारे में</a>
+                    <a href="#president" class="nav-link text-gray-700 hover:text-red-600 font-medium">अध्यक्ष</a>
+                    <a href="#initiatives" class="nav-link text-gray-700 hover:text-red-600 font-medium">पहल</a>
+                    <a href="#news" class="nav-link text-gray-700 hover:text-red-600 font-medium">समाचार</a>
+                    <a href="#events" class="nav-link text-gray-700 hover:text-red-600 font-medium">कार्यक्रम</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-red-600 font-medium">संपर्क</a>
+                    <a href="#transparency" class="nav-link text-gray-700 hover:text-red-600 font-medium">पारदर्शिता</a>
+                    <a href="#volunteer" class="nav-link text-gray-700 hover:text-red-600 font-medium">स्वयंसेवक</a>
+                    
+                    
+                    <button onclick="toggleDarkMode()" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-full hover:bg-gray-300 transition">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700">होम</a>
+                <a href="#about" class="block py-2 text-gray-700">हमारे बारे में</a>
+                <a href="#president" class="block py-2 text-gray-700">अध्यक्ष</a>
+                <a href="#initiatives" class="block py-2 text-gray-700">पहल</a>
+                <a href="#news" class="block py-2 text-gray-700">समाचार</a>
+                <a href="#events" class="block py-2 text-gray-700">कार्यक्रम</a>
+                <a href="#contact" class="block py-2 text-gray-700">संपर्क</a>
+                <a href="#transparency" class="block py-2 text-gray-700">पारदर्शिता</a>
+                <a href="#volunteer" class="block py-2 text-gray-700">स्वयंसेवक</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center text-white relative">
+        <div class="floating-shapes">
+            <div class="shape w-20 h-20 bg-white rounded-full" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+            <div class="shape w-16 h-16 bg-white rounded-full" style="top: 20%; left: 80%; animation-delay: 2s;"></div>
+            <div class="shape w-24 h-24 bg-white rounded-full" style="top: 60%; left: 15%; animation-delay: 5s;"></div>
+            <div class="shape w-12 h-12 bg-white rounded-full" style="top: 80%; left: 70%; animation-delay: 7s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        भारतीय जनता <span class="text-gradient">सुरक्षा</span> फाउंडेशन
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8">
+                        सुरक्षित भारत, समृद्ध भारत - हर नागरिक की सुरक्षा हमारी प्राथमिकता
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToSection('about')" class="bg-white text-red-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition pulse-animation">
+                            <i class="fas fa-info-circle mr-2"></i> और जानें
+                        </button>
+                        <button onclick="scrollToSection('donate')" class="border-2 border-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-red-600 transition">
+                            <i class="fas fa-hand-holding-heart mr-2"></i> दान करें
+                        </button>
+                        <button onclick="scrollToSection('volunteer')" class="bg-green-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-green-700 transition">
+                            <i class="fas fa-users mr-2"></i> स्वयंसेवक बनें
+                        </button>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center space-x-8">
+                        <div class="text-center">
+                            <h3 class="text-4xl font-bold">2024</h3>
+                            <p class="text-sm">स्थापना वर्ष</p>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-4xl font-bold">100+</h3>
+                            <p class="text-sm">शिक्षा परियोजनाएं</p>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-4xl font-bold">1000+</h3>
+                            <p class="text-sm">लाभार्थी</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="relative">
+                        <div class="floating">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpRtGc3QLZRTR4utnP78A0GLkn3x2MBX34dw&s" alt="People helping" class="rounded-lg shadow-2xl">
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-white text-gray-800 p-6 rounded-lg shadow-xl floating" style="animation-delay: 0.5s;">
+                            <h3 class="text-xl font-bold">हमारा मिशन</h3>
+                            <p>हर भारतीय नागरिक को सुरक्षित और सुरक्षित वातावरण प्रदान करना</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 text-center animate-bounce">
+            <i class="fas fa-chevron-down text-white text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- Social Media Feeds Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">हमारे सोशल मीडिया अपडेट</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">हमारे द्वारा किए जा रहे कार्यों और गतिविधियों के नवीनतम अपडेट के लिए हमें फॉलो करें</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 w-12 h-12 rounded-full flex items-center justify-center text-white">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold ml-4">Instagram फीड</h3>
+                    </div>
+                    
+                    <div class="social-feed">
+                        <div class="flex items-start mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Instagram post" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold">भारतीय जनता सुरक्षा फाउंडेशन</div>
+                                <div class="text-gray-500 text-sm">2 घंटे पहले</div>
+                            </div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1542856391-010fb87dcfed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Instagram content" class="w-full rounded-lg mb-3">
+                        <p class="mb-3">जहांगीराबाद में बच्चों को शिक्षा सामग्री वितरित की गई। #शिक्षा #सहायता</p>
+                        <div class="flex text-gray-500">
+                            <button class="flex items-center mr-4">
+                                <i class="far fa-heart mr-1"></i> 124
+                            </button>
+                            <button class="flex items-center mr-4">
+                                <i class="far fa-comment mr-1"></i> 23
+                            </button>
+                            <button class="flex items-center">
+                                <i class="far fa-paper-plane mr-1"></i> 45
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="social-feed">
+                        <div class="flex items-start mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Instagram post" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold">भारतीय जनता सुरक्षा फाउंडेशन</div>
+                                <div class="text-gray-500 text-sm">1 दिन पहले</div>
+                            </div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Instagram content" class="w-full rounded-lg mb-3">
+                        <p class="mb-3">स्वास्थ्य शिविर में 100+ लोगों की जांच की गई। #स्वास्थ्य #शिविर</p>
+                        <div class="flex text-gray-500">
+                            <button class="flex items-center mr-4">
+                                <i class="far fa-heart mr-1"></i> 210
+                            </button>
+                            <button class="flex items-center mr-4">
+                                <i class="far fa-comment mr-1"></i> 42
+                            </button>
+                            <button class="flex items-center">
+                                <i class="far fa-paper-plane mr-1"></i> 67
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-red-600 w-12 h-12 rounded-full flex items-center justify-center text-white">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold ml-4">YouTube वीडियो</h3>
+                    </div>
+                    
+                    <div class="video-container">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/TBC0RuPhcjY?si=n7DAXMttIl824Fvt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-lg shadow mt-4">
+                        <h4 class="font-bold mb-2">भारतीय जनता सुरक्षा फाउंडेशन की कहानी</h4>
+                        <p class="text-gray-600 mb-3">राजेश शर्मा जी के नेतृत्व में हमारी यात्रा और हमारे मिशन के बारे में जानें।</p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fas fa-eye mr-1"></i> 1,245 views
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-thumbs-up mr-1"></i> 124 likes
+                            <span class="mx-2">•</span>
+                            3 days ago
+                        </div>
+                    </div>
+                    
+                    <div class="video-container mt-6">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/TBC0RuPhcjY?si=n7DAXMttIl824Fvt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-lg shadow mt-4">
+                        <h4 class="font-bold mb-2">शिक्षा सहायता कार्यक्रम</h4>
+                        <p class="text-gray-600 mb-3">जहांगीराबाद में हमारे द्वारा चलाए जा रहे शिक्षा सहायता कार्यक्रम का विवरण।</p>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="fas fa-eye mr-1"></i> 856 views
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-thumbs-up mr-1"></i> 67 likes
+                            <span class="mx-2">•</span>
+                            1 week ago
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition">
+                        <i class="fab fa-instagram mr-2"></i> Instagram पर फॉलो करें
+                    </a>
+                    <a href="#" class="bg-red-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-700 transition">
+                        <i class="fab fa-youtube mr-2"></i> YouTube पर सब्सक्राइब करें
+                    </a>
+                    <a href="#" class="bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-700 transition" target="_blank">
+                        <i class="fab fa-whatsapp mr-2"></i> WhatsApp कम्युनिटी ज्वाइन करें
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- President Section -->
+    <section id="president" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">हमारे राष्ट्रीय अध्यक्ष</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">भारतीय जनता सुरक्षा फाउंडेशन के नेतृत्व को जानें</p>
+            </div>
+            
+            <div class="president-card max-w-4xl mx-auto p-8 rounded-xl shadow-lg">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/3 flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="राजेश शर्मा जी" class="rounded-full w-64 h-64 object-cover shadow-xl">
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-2">राजेश शर्मा जी (राकेश जी)</h3>
+                        <p class="text-xl text-red-600 mb-6">राष्ट्रीय अध्यक्ष, भारतीय जनता सुरक्षा फाउंडेशन</p>
+                        
+                        <div class="bg-red-50 p-6 rounded-lg mb-6">
+                            <h4 class="text-xl font-semibold mb-3">उद्देश्य</h4>
+                            <p class="text-gray-700 mb-4">उनका मानना है कि शिक्षा अनिवार्य है और उन्होंने सबसे बड़ी पहल यह की है कि असहाय बच्चों को शिक्षा मुहैया कराई जाए।</p>
+                            
+                            <h4 class="text-xl font-semibold mb-3">अपील</h4>
+                            <p class="text-gray-700">वह लोगों से अपील करते हैं कि वे इस फाउंडेशन से जुड़ें, क्योंकि यह संगठन नहीं, बल्कि सभी के परिवार का हिस्सा है। उनका मानना है कि जितने ज्यादा लोग जुड़ेंगे, उतनी अच्छी सेवाएं होंगी और मदद का काम आगे बढ़ेगा।</p>
+                        </div>
+                        
+                        <blockquote class="border-l-4 border-red-600 pl-4 italic text-gray-700">
+                            "भारतीय जनता सुरक्षा फाउंडेशन केवल एक संगठन नहीं है, बल्कि यह सभी के परिवार का हिस्सा है। जितने अधिक लोग जुड़ेंगे, उतनी अच्छी सेवाएं होंगी।"
+                        </blockquote>
+                        
+                        <div class="mt-6">
+                            <h4 class="text-lg font-semibold mb-3">अध्यक्ष का संदेश</h4>
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="President message" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">हमारा मिशन और दृष्टिकोण</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Our mission" class="rounded-lg shadow-xl">
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">हमारा मिशन</h3>
+                    <p class="text-gray-600 mb-6">
+                        भारतीय जनता सुरक्षा फाउंडेशन का मिशन भारत के हर नागरिक को सुरक्षित और सुरक्षित वातावरण प्रदान करना है। हम समाज के हर वर्ग को सुरक्षा, समर्थन और सशक्तिकरण प्रदान करने के लिए प्रतिबद्ध हैं।
+                    </p>
+                    
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">हमारा दृष्टिकोण</h3>
+                    <p class="text-gray-600 mb-6">
+                        हमारा दृष्टिकोण एक ऐसा भारत बनाना है जहां हर व्यक्ति सुरक्षित महसूस करे, अपने अधिकारों को जाने और उन्हें प्राप्त करने में सक्षम हो। हम चाहते हैं कि हर भारतीय नागरिक बिना किसी भय के अपनी पूरी क्षमता से विकास कर सके।
+                    </p>
+                    
+                    <div class="bg-red-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-semibold text-lg mb-2">स्थापना</h4>
+                        <p class="text-gray-700">भारतीय जनता सुरक्षा फाउंडेशन का निर्माण 2024 में लोगों की सेवा और असहाय लोगों की मदद के लिए किया गया था।</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="bg-red-50 p-4 rounded-lg card-hover">
+                            <i class="fas fa-handshake text-red-600 text-3xl mb-2"></i>
+                            <h4 class="font-semibold">साझेदारी</h4>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg card-hover">
+                            <i class="fas fa-balance-scale text-red-600 text-3xl mb-2"></i>
+                            <h4 class="font-semibold">न्याय</h4>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg card-hover">
+                            <i class="fas fa-shield-alt text-red-600 text-3xl mb-2"></i>
+                            <h4 class="font-semibold">सुरक्षा</h4>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg card-hover">
+                            <i class="fas fa-users text-red-600 text-3xl mb-2"></i>
+                            <h4 class="font-semibold">समुदाय</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">हमारा प्रभाव</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="counter-box bg-white p-8 rounded-lg shadow-lg text-center">
+                    <i class="fas fa-home text-red-600 text-4xl mb-4"></i>
+                    <h3 class="text-4xl font-bold text-gray-800" data-target="100">0</h3>
+                    <p class="text-gray-600">परिवारों को सहायता</p>
+                </div>
+                <div class="counter-box bg-white p-8 rounded-lg shadow-lg text-center">
+                    <i class="fas fa-graduation-cap text-red-600 text-4xl mb-4"></i>
+                    <h3 class="text-4xl font-bold text-gray-800" data-target="500">0</h3>
+                    <p class="text-gray-600">बच्चों को शिक्षा</p>
+                </div>
+                <div class="counter-box bg-white p-8 rounded-lg shadow-lg text-center">
+                    <i class="fas fa-hospital text-red-600 text-4xl mb-4"></i>
+                    <h3 class="text-4xl font-bold text-gray-800" data-target="50">0</h3>
+                    <p class="text-gray-600">स्वास्थ्य शिविर</p>
+                </div>
+                <div class="counter-box bg-white p-8 rounded-lg shadow-lg text-center">
+                    <i class="fas fa-map-marker-alt text-red-600 text-4xl mb-4"></i>
+                    <h3 class="text-4xl font-bold text-gray-800" data-target="1">0</h3>
+                    <p class="text-gray-600">शहरों में कार्य</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Initiatives Section -->
+    <section id="initiatives" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">हमारी पहल</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">हम विभिन्न क्षेत्रों में कई पहल चला रहे हैं ताकि हम भारत के नागरिकों को सुरक्षित और सुरक्षित वातावरण प्रदान कर सकें।</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="initiative-card p-6 rounded-lg shadow-md card-hover">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-book-reader text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">शिक्षा सहायता</h3>
+                    <p class="text-gray-600 mb-4">बच्चों के लिए शिक्षा को प्राथमिकता देना, खासकर उन बच्चों के लिए जिनके माता-पिता या अभिभावक नहीं हैं और जो आर्थिक रूप से परेशान हैं।</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> स्कूल में एडमिशन</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> फीस भरने में सहायता</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> किताबें और सामग्री</li>
+                    </ul>
+                </div>
+                
+                <div class="initiative-card p-6 rounded-lg shadow-md card-hover">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-heartbeat text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">स्वास्थ्य सेवाएं</h3>
+                    <p class="text-gray-600 mb-4">फाउंडेशन अपने सदस्यों के लिए "मेम्बर फैमिली फैसिलिटी कार्ड" जारी कर रहा है।</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> 10% से 40% तक डिस्काउंट</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> अस्पताल और लैब सेवाएं</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> दवाइयों पर छूट</li>
+                    </ul>
+                </div>
+                
+                <div class="initiative-card p-6 rounded-lg shadow-md card-hover">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-female text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">महिला सुरक्षा</h3>
+                    <p class="text-gray-600 mb-4">महिलाओं की सुरक्षा और सशक्तिकरण के लिए विशेष कार्यक्रम चलाते हैं।</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> स्व-रक्षा प्रशिक्षण</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> कानूनी सहायता</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> जागरूकता अभियान</li>
+                    </ul>
+                </div>
+                
+                <div class="initiative-card p-6 rounded-lg shadow-md card-hover">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-child text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">बाल सुरक्षा</h3>
+                    <p class="text-gray-600 mb-4">बच्चों के अधिकारों और सुरक्षा के लिए काम करते हैं।</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> शिक्षा सहायता</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> स्वास्थ्य जांच</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> बाल श्रम विरोधी</li>
+                    </ul>
+                </div>
+                
+                <div class="initiative-card p-6 rounded-lg shadow-md card-hover">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-hands-helping text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">आपदा प्रबंधन</h3>
+                    <p class="text-gray-600 mb-4">प्राकृतिक आपदाओं के समय तत्काल सहायता।</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> राहत शिविर</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> खाद्य सामग्री</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> चिकित्सा सहायता</li>
+                    </ul>
+                </div>
+                
+                <div class="initiative-card p-6 rounded-lg shadow-md card-hover">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-ring text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">विवाह सहायता</h3>
+                    <p class="text-gray-600 mb-4">हर साल कम से कम 11 से 21 ऐसी लड़कियों की शादी करवाना जिनकी उम्र अधिक हो चुकी है।</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> वित्तीय सहायता</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> व्यवस्था में मदद</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i> सामाजिक समर्थन</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Family Facility Card Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">मेम्बर फैमिली फैसिलिटी कार्ड</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">फाउंडेशन अपने सदस्यों के लिए विशेष स्वास्थ्य सुविधाएं प्रदान करता है</p>
+            </div>
+            
+            <div class="facility-card max-w-4xl mx-auto p-8 rounded-xl shadow-lg">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/3 flex justify-center">
+                        <div class="bg-red-100 w-48 h-48 rounded-full flex items-center justify-center">
+                            <i class="fas fa-id-card text-red-600 text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">विशेष सुविधाएं</h3>
+                        <p class="text-gray-700 mb-6">इस कार्ड के माध्यम से लोगों को अस्पतालों, पैथोलॉजी लैब, अल्ट्रासाउंड, एक्स-रे, ईसीजी और दवाइयों पर 10% से 40% तक का डिस्काउंट मिलेगा।</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-hospital text-red-600 text-xl mr-3"></i>
+                                <p class="text-gray-700">अस्पतालों पर छूट</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-flask text-red-600 text-xl mr-3"></i>
+                                <p class="text-gray-700">पैथोलॉजी लैब</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-x-ray text-red-600 text-xl mr-3"></i>
+                                <p class="text-gray-700">एक्स-रे और अल्ट्रासाउंड</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-heartbeat text-red-600 text-xl mr-3"></i>
+                                <p class="text-gray-700">ईसीजी सुविधाएं</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">सहयोगी स्वास्थ्य केंद्र</h4>
+                            <p class="text-gray-700">जहांगीराबाद में यूप्रिया हॉस्पिटल सहित अन्य स्वास्थ्य केंद्र फाउंडेशन से जुड़ चुके हैं।</p>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button onclick="showFacilityCardVerification()" class="bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition">
+                                <i class="fas fa-search mr-2"></i> कार्ड सत्यापन
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h4 class="text-xl font-semibold mb-4">प्रभाव मीट्रिक्स</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">500+</div>
+                                <div class="text-gray-600">शिक्षित बच्चे</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">50+</div>
+                                <div class="text-gray-600">स्वास्थ्य शिविर</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">100+</div>
+                                <div class="text-gray-600">परिवारों को सहायता</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600">15+</div>
+                                <div class="text-gray-600">विवाह सहायता</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">कानूनी दस्तावेज</h3>
+                    
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-file-certificate"></i>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-title">12A/80G सर्टिफिकेट</div>
+                            <div class="document-description">आयकर अधिनियम 12A और 80G के तहत पंजीकरण प्रमाणपत्र</div>
+                        </div>
+                        <button class="document-download">
+                            <i class="fas fa-download"></i> डाउनलोड
+                        </button>
+                    </div>
+                    
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-title">ट्रस्ट रजिस्ट्रेशन सर्टिफिकेट</div>
+                            <div class="document-description">भारतीय ट्रस्ट अधिनियम, 1882 के तहत पंजीकरण प्रमाणपत्र</div>
+                        </div>
+                        <button class="document-download">
+                            <i class="fas fa-download"></i> डाउनलोड
+                        </button>
+                    </div>
+                    
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-title">PAN नंबर</div>
+                            <div class="document-description">स्थायी खाता नंबर (PAN): AABCB1234C</div>
+                        </div>
+                        <button class="document-download">
+                            <i class="fas fa-eye"></i> देखें
+                        </button>
+                    </div>
+                    
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-title">वार्षिक रिपोर्ट</div>
+                            <div class="document-description">वित्तीय वर्ष 2023-24 की वार्षिक रिपोर्ट और ऑडिट रिपोर्ट</div>
+                        </div>
+                        <button class="document-download">
+                            <i class="fas fa-download"></i> डाउनलोड
+                        </button>
+                    </div>
+                    
+                    <div class="document-card">
+                        <div class="document-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-title">CSR पात्रता प्रमाणपत्र</div>
+                            <div class="document-description">कॉर्पोरेट सोशल रिस्पॉंसिबिलिटी (CSR) गतिविधियों के लिए पात्रता प्रमाणपत्र</div>
+                        </div>
+                        <button class="document-download">
+                            <i class="fas fa-download"></i> डाउनलोड
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Help Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">आपातकालीन सहायता</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">तत्काल सहायता की आवश्यकता होने पर हमसे संपर्क करें</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="emergency-form">
+                    <h3 class="text-2xl font-bold mb-6">आपातकालीन सहायता फॉर्म</h3>
+                    <form onsubmit="handleEmergencyHelp(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">पूरा नाम</label>
+                                <input type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">फोन</label>
+                                <input type="tel" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">पता</label>
+                            <textarea rows="2" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">सहायता का प्रकार</label>
+                            <select required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                                <option value="">चुनें</option>
+                                <option value="medical">चिकित्सा सहायता</option>
+                                <option value="education">शिक्षा सहायता</option>
+                                <option value="women">महिला सुरक्षा</option>
+                                <option value="child">बाल सुरक्षा</option>
+                                <option value="disaster">आपदा सहायता</option>
+                                <option value="other">अन्य</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">समस्या का विवरण</label>
+                            <textarea rows="4" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-2">तत्काल सहायता की आवश्यकता है?</label>
+                            <div class="flex items-center">
+                                <input type="radio" id="urgent-yes" name="urgent" value="yes" class="mr-2">
+                                <label for="urgent-yes" class="mr-4">हाँ</label>
+                                <input type="radio" id="urgent-no" name="urgent" value="no" class="mr-2">
+                                <label for="urgent-no">नहीं</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition">
+                            सहायता मांगें
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-lg inline-block">
+                        <h4 class="text-xl font-bold mb-2">24/7 हेल्पलाइन</h4>
+                        <p class="text-2xl font-bold text-red-600">+91 12345 67890</p>
+                        <p class="text-gray-600">आपातकालीन स्थिति में कॉल करें</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">दान करें और बदलाव लाएं</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">आपका योगदान हमें भारत के नागरिकों को सुरक्षित और सुरक्षित वातावरण प्रदान करने में मदद करेगा। आपका हर योगदान महत्वपूर्ण है।</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="grid md:grid-cols-2">
+                    <div class="p-12">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-6">दान करें और बदलाव लाएं</h2>
+                        <p class="text-gray-600 mb-8">
+                            आपका योगदान हमें भारत के नागरिकों को सुरक्षित और सुरक्षित वातावरण प्रदान करने में मदद करेगा। आपका हर योगदान महत्वपूर्ण है।
+                        </p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+                                <p class="text-gray-700">80G के तहत टैक्स लाभ</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+                                <p class="text-gray-700">पूरी तरह से पारदर्शी प्रक्रिया</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+                                <p class="text-gray-700">आपके योगदान का उपयोग की जानकारी</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+                                <p class="text-gray-700">दान प्रमाणपत्र</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <button class="donate-btn text-white px-6 py-3 rounded-full font-semibold">
+                                ₹ 500
+                            </button>
+                            <button class="donate-btn text-white px-6 py-3 rounded-full font-semibold">
+                                ₹ 1000
+                            </button>
+                            <button class="donate-btn text-white px-6 py-3 rounded-full font-semibold">
+                                ₹ 2000
+                            </button>
+                            <button class="donate-btn text-white px-6 py-3 rounded-full font-semibold">
+                                अन्य राशि
+                            </button>
+                        </div>
+                        
+                        <div class="security-badges mt-6">
+                            <div class="security-badge">
+                                <i class="fas fa-lock"></i> SSL सुरक्षित भुगतान
+                            </div>
+                            <div class="security-badge">
+                                <i class="fas fa-shield-alt"></i> Razorpay सत्यापित
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-600 text-white p-12">
+                        <h3 class="text-2xl font-bold mb-6">त्वरित दान</h3>
+                        <form onsubmit="handleDonation(event)" class="space-y-4">
+                            <div>
+                                <label class="block mb-2">नाम</label>
+                                <input type="text" required class="w-full px-4 py-2 rounded-lg text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block mb-2">ईमेल</label>
+                                <input type="email" required class="w-full px-4 py-2 rounded-lg text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block mb-2">फोन</label>
+                                <input type="tel" required class="w-full px-4 py-2 rounded-lg text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block mb-2">राशि (₹)</label>
+                                <input type="number" required class="w-full px-4 py-2 rounded-lg text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block mb-2">पैन कार्ड (80G के लिए)</label>
+                                <input type="text" class="w-full px-4 py-2 rounded-lg text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block mb-2">भुगतान विधि</label>
+                                <select class="w-full px-4 py-2 rounded-lg text-gray-800">
+                                    <option>क्रेडिट/डेबिट कार्ड</option>
+                                    <option>नेट बैंकिंग</option>
+                                    <option>यूपीआई</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center mt-2">
+                                <input type="checkbox" id="anonymous" class="mr-2">
+                                <label for="anonymous">अज्ञात दान करें</label>
+                            </div>
+                            <button type="submit" class="w-full bg-white text-red-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition mt-4">
+                                दान करें
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+ 
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">हमारी टीम</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">हमारे प्रतिबद्ध टीम सदस्यों से मिलें</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Team member">
+                    <h4 class="font-bold">राजेश शर्मा</h4>
+                    <p class="text-red-600">राष्ट्रीय अध्यक्ष</p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Team member">
+                    <h4 class="font-bold">प्रिया सिंह</h4>
+                    <p class="text-red-600">उपाध्यक्ष</p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Team member">
+                    <h4 class="font-bold">अमित कुमार</h4>
+                    <p class="text-red-600">सचिव</p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Team member">
+                    <h4 class="font-bold">सुनील वर्मा</h4>
+                    <p class="text-red-600">कोषाध्यक्ष</p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Map Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">हमारा प्रभाव मानचित्र</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">भारत भर में हमारे काम का विस्तार</p>
+            </div>
+            
+            <div class="map-container">
+                <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80" alt="India map" class="w-full h-full object-cover">
+                
+                <div class="map-marker" style="top: 30%; left: 50%;" title="जहांगीराबाद">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                
+                <div class="map-marker" style="top: 20%; left: 45%;" title="दिल्ली">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                
+                <div class="map-marker" style="top: 40%; left: 40%;" title="मुंबई">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                
+                <div class="map-marker" style="top: 60%; left: 55%;" title="हैदराबाद">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                
+                <div class="map-marker" style="top: 70%; left: 60%;" title="बैंगलोर">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+            </div>
+            
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="bg-white p-4 rounded-lg shadow text-center">
+                    <div class="text-2xl font-bold text-red-600">1</div>
+                    <div class="text-gray-600">राज्य</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow text-center">
+                    <div class="text-2xl font-bold text-red-600">5</div>
+                    <div class="text-gray-600">शहर</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow text-center">
+                    <div class="text-2xl font-bold text-red-600">100+</div>
+                    <div class="text-gray-600">परियोजनाएं</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow text-center">
+                    <div class="text-2xl font-bold text-red-600">1000+</div>
+                    <div class="text-gray-600">लाभार्थी</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow text-center">
+                    <div class="text-2xl font-bold text-red-600">50+</div>
+                    <div class="text-gray-600">स्वयंसेवक</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">लोग क्या कहते हैं</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">हमारे काम से प्रभावित लोगों के अनुभव और उनकी प्रतिक्रियाएं।</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-6 rounded-lg relative">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Person" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">राजेश कुमार</h4>
+                            <p class="text-sm text-gray-600">जहांगीराबाद</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"भारतीय जनता सुरक्षा फाउंडेशन ने मेरे बच्चे की शिक्षा में मदद की। उन्होंने स्कूल फीस भरी और सभी जरूरी सामग्री उपलब्ध कराई।"</p>
+                </div>
+                
+                <div class="testimonial-card p-6 rounded-lg relative">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Person" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">प्रिया सिंह</h4>
+                            <p class="text-sm text-gray-600">जहांगीराबाद</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"मेम्बर फैमिली फैसिलिटी कार्ड के माध्यम से मुझे अस्पताल में 30% की छूट मिली। यह फाउंडेशन वाकई लोगों की मदद कर रहा है।"</p>
+                </div>
+                
+                <div class="testimonial-card p-6 rounded-lg relative">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Person" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">अमित शर्मा</h4>
+                            <p class="text-sm text-gray-600">जहांगीराबाद</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"राजेश शर्मा जी के नेतृत्व में यह फाउंडेशन बहुत अच्छा काम कर रहा है। मैं इससे जुड़कर गौरवान्वित महसूस करता हूं।"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-bg py-20 text-white relative">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-6">हमारे न्यूज़लेटर की सदस्यता लें</h2>
+                <p class="text-xl mb-8">हमारे नवीनतम अपडेट, समाचार और कार्यक्रमों के बारे में जानने के लिए सदस्यता लें।</p>
+                
+                <form onsubmit="handleNewsletter(event)" class="flex flex-col md:flex-row gap-4 max-w-xl mx-auto">
+                    <input type="email" placeholder="आपका ईमेल पता" required class="flex-1 px-6 py-3 rounded-full text-gray-800">
+                    <button type="submit" class="bg-white text-red-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">
+                        सदस्यता लें
+                    </button>
+                </form>
+                
+                <p class="mt-4 text-sm opacity-80">हम आपकी निजता का सम्मान करते हैं। किसी भी समय सदस्यता रद्द करें।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">हमसे संपर्क करें</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">किसी भी प्रश्न या सुझाव के लिए हमसे संपर्क करें। हम आपकी सहायता के लिए यहां हैं।</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">संपर्क जानकारी</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-red-600 text-xl w-8 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">मुख्य कार्यालय</h4>
+                                <p class="text-gray-600">जहांगीराबाद, उत्तर प्रदेश</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-red-600 text-xl w-8 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">फोन</h4>
+                                <p class="text-gray-600">+91 12345 67890</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-red-600 text-xl w-8 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">ईमेल</h4>
+                                <p class="text-gray-600">info@bjsf.org.in</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-red-600 text-xl w-8 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold">कार्य समय</h4>
+                                <p class="text-gray-600">सोमवार - शुक्रवार: 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-semibold mb-4">हमें फॉलो करें</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-red-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-red-700 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-red-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-red-700 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-red-700 transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form onsubmit="handleSubmit(event)" class="bg-white p-8 rounded-lg">
+                        <h3 class="text-2xl font-semibold mb-6">संदेश भेजें</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">नाम</label>
+                                <input type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">ईमेल</label>
+                                <input type="email" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">विषय</label>
+                            <input type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">संदेश</label>
+                            <textarea rows="4" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition">
+                            संदेश भेजें
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile App Preview Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">भविष्य में आ रहा है</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">हमारे मोबाइल ऐप के माध्यम से हमारे साथ जुड़ें</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="app-preview">
+                    <div class="app-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="app-title">भारतीय जनता सुरक्षा फाउंडेशन ऐप</h3>
+                    <p class="app-description">जल्द ही आ रहा है - हमारे मोबाइल ऐप के माध्यम से आप हमारे सभी कार्यक्रमों और सेवाओं तक पहुंच सकेंगे।</p>
+                    
+                    <div class="app-buttons">
+                        <a href="#" class="app-button">
+                            <i class="fab fa-apple"></i>
+                            <div class="app-button-text">
+                                <div class="app-button-title">डाउनलोड करें</div>
+                                <div class="app-button-subtitle">App Store</div>
+                            </div>
+                        </a>
+                        <a href="#" class="app-button">
+                            <i class="fab fa-google-play"></i>
+                            <div class="app-button-text">
+                                <div class="app-button-title">इंस्टॉल करें</div>
+                                <div class="app-button-subtitle">Google Play</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="bg-red-600 p-2 rounded-full">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">भाजसुफा</h3>
+                    </div>
+                    <p class="text-gray-400">सुरक्षित भारत, समृद्ध भारत - हर नागरिक की सुरक्षा हमारी प्राथमिकता</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">त्वरित लिंक</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">होम</a></li>
+                        <li><a href="#about" class="hover:text-white transition">हमारे बारे में</a></li>
+                        <li><a href="#president" class="hover:text-white transition">अध्यक्ष</a></li>
+                        <li><a href="#initiatives" class="hover:text-white transition">पहल</a></li>
+                        <li><a href="#news" class="hover:text-white transition">समाचार</a></li>
+                        <li><a href="#events" class="hover:text-white transition">कार्यक्रम</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">संपर्क</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">हमारी सेवाएं</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>शिक्षा सहायता</li>
+                        <li>मेम्बर फैमिली फैसिलिटी कार्ड</li>
+                        <li>महिला सुरक्षा</li>
+                        <li>बाल सुरक्षा</li>
+                        <li>आपदा प्रबंधन</li>
+                        <li>विवाह सहायता</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">संपर्क करें</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-2 mt-1"></i>
+                            <span>जहांगीराबाद, उत्तर प्रदेश</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            <span>+91 12345 67890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>info@bjsf.org.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">&copy; 2024 भारतीय जनता सुरक्षा फाउंडेशन. सर्वाधिकार सुरक्षित.</p>
+                    <p class="text-gray-400 mb-4 md:mb-0">Developed With <a href="https://techxbharat.rf.gd">TechXBharat</a></p>                   
+                    <div class="privacy-links">
+                        <a href="#" onclick="showPrivacyPolicy()">गोपनीयता नीति</a>
+                        <a href="#" onclick="showTerms()">नियम और शर्तें</a>
+                        <a href="#" onclick="showCSRPolicy()">CSR नीति</a>
+                        <a href="#" onclick="showRefundPolicy()">धनवापसी नीति</a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Message Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">सफल!</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <i class="fas fa-check-circle text-green-500 text-5xl mb-4"></i>
+                    <p id="successMessage">आपका संदेश सफलतापूर्वक भेजा गया है। हम जल्द ही आपसे संपर्क करेंगे।</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal()">ठीक है</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facility Card Verification Modal -->
+    <div id="facilityCardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">मेम्बर फैमिली फैसिलिटी कार्ड सत्यापन</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="verifyFacilityCard(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">कार्ड नंबर</label>
+                        <input type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">मोबाइल नंबर (रजिस्टर्ड)</label>
+                        <input type="tel" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                    </div>
+                    <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition">
+                        सत्यापित करें
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volunteer Login Modal -->
+    <div id="volunteerLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">स्वयंसेवक लॉगिन</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="volunteerLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">ईमेल / मोबाइल</label>
+                        <input type="text" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">पासवर्ड</label>
+                        <input type="password" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-red-600">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" class="mr-2">
+                            <label for="remember">मुझे याद रखें</label>
+                        </div>
+                        <a href="#" class="text-red-600 text-sm">पासवर्ड भूल गए?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition">
+                        लॉगिन करें
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Generator Modal -->
+    <div id="certificateModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title">प्रमाणपत्र जनरेटर</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="certificate-preview">
+                    <div class="certificate-title">प्रशंसा प्रमाणपत्र</div>
+                    <div class="certificate-text">
+                        <p>यह प्रमाणित किया जाता है कि</p>
+                        <p class="font-bold text-lg mt-2 mb-2">[स्वयंसेवक का नाम]</p>
+                        <p>ने भारतीय जनता सुरक्षा फाउंडेशन में एक स्वयंसेवक के रूप में उत्कृष्ट योगदान दिया है।</p>
+                        <p class="mt-4">इस प्रशंसा प्रमाणपत्र के साथ, हम उनकी सराहना करते हैं और उनके समर्पण और समर्पण की सराहना करते हैं।</p>
+                    </div>
+                    <div class="certificate-signature">
+                        <div>
+                            <div>राजेश शर्मा</div>
+                            <div class="certificate-signature-line"></div>
+                            <div>राष्ट्रीय अध्यक्ष</div>
+                        </div>
+                        <div>
+                            <div>दिनांक: [दिनांक]</div>
+                            <div class="certificate-signature-line"></div>
+                            <div>स्थान: जहांगीराबाद</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6">
+                    <button class="btn-primary w-full" onclick="downloadCertificate()">
+                        <i class="fas fa-download mr-2"></i> प्रमाणपत्र डाउनलोड करें
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyPolicyModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title">गोपनीयता नीति</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 class="text-xl font-bold mb-4">भारतीय जनता सुरक्षा फाउंडेशन गोपनीयता नीति</h4>
+                <p class="mb-4">भारतीय जनता सुरक्षा फाउंडेशन (हम) आपकी गोपनीयता की सुरक्षा के लिए प्रतिबद्ध है। यह गोपनीयता नीति बताती है कि हम आपकी व्यक्तिगत जानकारी कैसे एकत्रित, उपयोग, साझा और सुरक्षित करते हैं।</p>
+                
+                <h5 class="font-bold mb-2">जानकारी का संग्रह</h5>
+                <p class="mb-4">हम आपसे विभिन्न तरीकों से जानकारी एकत्रित करते हैं, जिसमें शामिल हैं:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li>जब आप हमारी वेबसाइट पर एक फॉर्म भरते हैं</li>
+                    <li>जब आप हमारे साथ संवाद करते हैं</li>
+                    <li>जब आप हमारे सामाजिक मीडिया पेज का अनुसरण करते हैं</li>
+                    <li>जब आप हमारे कार्यक्रमों में भाग लेते हैं</li>
+                </ul>
+                
+                <h5 class="font-bold mb-2">जानकारी का उपयोग</h5>
+                <p class="mb-4">हम आपकी जानकारी का उपयोग निम्नलिखित उद्देश्यों के लिए करते हैं:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li>हमारी सेवाएं प्रदान करने और बेहतर बनाने के लिए</li>
+                    <li>आपसे संवाद करने के लिए</li>
+                    <li>हमारे कार्यक्रमों और गतिविधियों के बारे में आपको अपडेट भेजने के लिए</li>
+                    <li>कानूनी आवश्यकताओं का पालन करने के लिए</li>
+                </ul>
+                
+                <h5 class="font-bold mb-2">जानकारी की सुरक्षा</h5>
+                <p class="mb-4">हम आपकी व्यक्तिगत जानकारी की सुरक्षा के लिए उचित तकनीकी और संगठनात्मक उपायों का उपयोग करते हैं। हम आपकी जानकारी को अनधिकृत पहुंच, उपयोग, या प्रकटीकरण से बचाने के लिए कदम उठाते हैं।</p>
+                
+                <h5 class="font-bold mb-2">तीसरे पक्ष के साथ साझा</h5>
+                <p class="mb-4">हम आपकी व्यक्तिगत जानकारी को तीसरे पक्ष के साथ साझा नहीं करते हैं, सिवाय:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li>जब आपने स्पष्ट रूप से ऐसा करने की अनुमति दी है</li>
+                    <li>जब कानून द्वारा ऐसा करने की आवश्यकता हो</li>
+                    <li>जब हमें लगता है कि ऐसा करने से जन सुरक्षा की रक्षा होगी</li>
+                </ul>
+                
+                <h5 class="font-bold mb-2">आपके अधिकार</h5>
+                <p class="mb-4">आपके पास अपनी व्यक्तिगत जानकारी के संबंध में निम्नलिखित अधिकार हैं:</p>
+                <ul class="list-disc pl-6 mb-4">
+                    <li>अपनी व्यक्तिगत जानकारी तक पहुंचने का अधिकार</li>
+                    <li>अपनी व्यक्तिगत जानकारी को सुधारने का अधिकार</li>
+                    <li>अपनी व्यक्तिगत जानकारी को हटाने का अधिकार</li>
+                    <li>अपनी व्यक्तिगत जानकारी के प्रसंस्करण का विरोध करने का अधिकार</li>
+                </ul>
+                
+                <h5 class="font-bold mb-2">गोपनीयता नीति में परिवर्तन</h5>
+                <p class="mb-4">हम समय-समय पर इस गोपनीयता नीति को अपडेट कर सकते हैं। कोई भी परिवर्तन इस वेबसाइट पर पोस्ट किया जाएगा।</p>
+                
+                <h5 class="font-bold mb-2">संपर्क करें</h5>
+                <p>यदि आपके पास इस गोपनीयता नीति के बारे में कोई प्रश्न हैं, तो कृपया हमसे info@bjsf.org.in पर संपर्क करें।</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Counter Animation
+        const counters = document.querySelectorAll('[data-target]');
+        const speed = 200;
+
+        const countUp = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target.toLocaleString('en-IN');
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Intersection Observer for counter animation
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    countUp();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.counter-box').parentElement.parentElement;
+        observer.observe(statsSection);
+
+        // Fund Distribution Chart
+        const fundDistributionCtx = document.getElementById('fundDistributionChart').getContext('2d');
+        const fundDistributionChart = new Chart(fundDistributionCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['शिक्षा', 'स्वास्थ्य', 'महिला सुरक्षा', 'बाल सुरक्षा', 'आपदा प्रबंधन', 'विवाह सहायता'],
+                datasets: [{
+                    data: [35, 25, 15, 10, 10, 5],
+                    backgroundColor: [
+                        '#dc2626',
+                        '#ef4444',
+                        '#f87171',
+                        '#fca5a5',
+                        '#fecaca',
+                        '#fee2e2'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Language Dropdown Toggle
+        function toggleLanguageDropdown() {
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Language Selection
+        function setLanguage(lang) {
+            alert('भाषा परिवर्तन सुविधा जल्द उपलब्ध होगी।');
+            toggleLanguageDropdown();
+        }
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Form Submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            showSuccessMessage('आपका संदेश सफलतापूर्वक भेजा गया है। हम जल्द ही आपसे संपर्क करेंगे।');
+            event.target.reset();
+        }
+
+        // Donation Form
+        function handleDonation(event) {
+            event.preventDefault();
+            showSuccessMessage('दान के लिए धन्यवाद! आपका योगदान हमारे मिशन को साकार करने में मदद करेगा।');
+            event.target.reset();
+        }
+
+        // Newsletter Subscription
+        function handleNewsletter(event) {
+            event.preventDefault();
+            showSuccessMessage('न्यूज़लेटर की सदस्यता के लिए धन्यवाद!');
+            event.target.reset();
+        }
+
+        // Volunteer Registration
+        function handleVolunteerRegistration(event) {
+            event.preventDefault();
+            showSuccessMessage('स्वयंसेवक पंजीकरण के लिए धन्यवाद! हम जल्द ही आपसे संपर्क करेंगे।');
+            event.target.reset();
+        }
+
+        // Emergency Help
+        function handleEmergencyHelp(event) {
+            event.preventDefault();
+            showSuccessMessage('आपकी सहायता अनुरोध मिल गई है। हम जल्द ही आपसे संपर्क करेंगे।');
+            event.target.reset();
+        }
+
+        // Event Registration
+        function registerForEvent(eventId) {
+            showSuccessMessage('आपने कार्यक्रम के लिए सफलतापूर्वक पंजीकरण कर लिया है। हम आपको पुष्टि ईमेल भेजेंगे।');
+        }
+
+        // Facility Card Verification
+        function showFacilityCardVerification() {
+            document.getElementById('facilityCardModal').classList.remove('hidden');
+        }
+
+        function verifyFacilityCard(event) {
+            event.preventDefault();
+            showSuccessMessage('कार्ड सफलतापूर्वक सत्यापित किया गया है।');
+            closeModal();
+        }
+
+        // Volunteer Login
+        function showVolunteerLogin() {
+            document.getElementById('volunteerLoginModal').classList.remove('hidden');
+        }
+
+        function volunteerLogin(event) {
+            event.preventDefault();
+            showSuccessMessage('लॉगिन सफल। स्वागत है!');
+            closeModal();
+        }
+
+        // Certificate Generator
+        function showCertificateGenerator() {
+            document.getElementById('certificateModal').classList.remove('hidden');
+        }
+
+        function downloadCertificate() {
+            alert('प्रमाणपत्र डाउनलोड हो रहा है...');
+        }
+
+        // Privacy Policy
+        function showPrivacyPolicy() {
+            document.getElementById('privacyPolicyModal').classList.remove('hidden');
+        }
+
+        function showTerms() {
+            alert('नियम और शर्तें पृष्ठ जल्द आ रहा है।');
+        }
+
+        function showCSRPolicy() {
+            alert('CSR नीति पृष्ठ जल्द आ रहा है।');
+        }
+
+        function showRefundPolicy() {
+            alert('धनवापसी नीति पृष्ठ जल्द आ रहा है।');
+        }
+
+        // Success Message
+        function showSuccessMessage(message) {
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        // Close Modal
+        function closeModal() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.classList.add('hidden');
+            });
+        }
+
+        // Chat Assistant
+        function toggleChat() {
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.style.display = chatContainer.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function sendChatMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatBody = document.getElementById('chatBody');
+                
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'bg-red-600 text-white p-3 rounded-lg mb-3 self-end';
+                userMessage.textContent = message;
+                chatBody.appendChild(userMessage);
+                
+                // Add bot response
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'bg-gray-100 p-3 rounded-lg mb-3';
+                    botMessage.textContent = 'धन्यवाद आपके संदेश के लिए। हम जल्द ही आपसे संपर्क करेंगे। आपना नंबर और ईमेल जरूर दें।';
+                    chatBody.appendChild(botMessage);
+                    
+                    // Scroll to bottom
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+                
+                input.value = '';
+                
+                // Scroll to bottom
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (event) => {
+            const languageDropdown = document.getElementById('languageDropdown');
+            if (!event.target.closest('.language-selector') && !languageDropdown.classList.contains('hidden')) {
+                languageDropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

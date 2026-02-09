@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yash Giri — Video Editor | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================
+       Design tokens & reset
+       ========================= */
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0b0b0b;
+      --card:#111;
+      --muted:#bdbdbd;
+      --accent:#f7d346; /* premium yellow */
+      --accent-2:#f1c93b;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:16px;
+      --maxw:1200px;
+      --ff: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;background:linear-gradient(180deg,#060606 0%, #0f0f0f 60%);color:#fff;font-family:var(--ff);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* =========================
+       Header
+       ========================= */
+    header{position:fixed;inset:0 0 auto 0;z-index:1200;height:72px;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:linear-gradient(180deg, rgba(10,10,10,0.7), rgba(10,10,10,0.25));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:var(--accent)}
+    .brand .logo-ico{width:40px;height:36px;background:var(--accent);color:#000;border-radius:8px;display:grid;place-items:center;font-weight:900}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{font-weight:600;color:#e8e8e8;padding:8px 12px;border-radius:8px;transition:all .25s}
+    nav a:hover{background:rgba(255,255,255,0.03);color:var(--accent)}
+    .cta{background:var(--accent);color:#000;padding:10px 18px;border-radius:10px;font-weight:700;box-shadow:0 6px 20px rgba(247,211,70,0.12);transition:transform .15s}
+    .cta:hover{transform:translateY(-3px)}
+
+    /* =========================
+       Hero (parallax + typewriter)
+       ========================= */
+    .hero{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns: 1fr 520px;
+      gap:40px;
+      align-items:center;
+      padding:120px 60px 80px;
+      max-width:var(--maxw);
+      margin:0 auto;
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;left:0;right:0;bottom:0;height:120px;
+      background:linear-gradient(180deg, transparent, #060606 60%);
+      pointer-events:none;
+    }
+    .hero-left{max-width:760px;z-index:4}
+    .eyebrow{color:var(--accent);letter-spacing:4px;font-weight:700;margin-bottom:18px}
+    h1{
+      font-size:64px;line-height:0.95;margin-bottom:18px;letter-spacing:-1px;
+      text-transform:uppercase;font-weight:900;
+      background:linear-gradient(90deg,#fff 60%, var(--accent) 60%);-webkit-background-clip:text;background-clip:text;color:transparent;
+      display:inline-block;
+    }
+    h1 .type {color:var(--accent)}
+    p.lead{color:var(--muted);max-width:680px;margin-bottom:28px;font-size:16px}
+    .hero-actions{display:flex;gap:14px;align-items:center}
+    .btn-primary{background:var(--accent);color:#000;padding:14px 22px;border-radius:12px;font-weight:700;box-shadow:0 18px 40px rgba(247,211,70,0.12);transition:transform .18s}
+    .btn-ghost{padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);color:#fff;font-weight:600;backdrop-filter: blur(4px)}
+    .btn-primary:hover{transform:translateY(-6px)}
+
+    /* hero-right card */
+    .hero-card{
+      position:relative;padding:28px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.3));
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);overflow:visible;
+      display:flex;flex-direction:column;align-items:center;gap:18px;
+    }
+
+    .portrait {
+      width:360px;height:480px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,#1a1a1a,#0f0f0f);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.02);
+      transform: translateY(0); transition: transform 0.9s cubic-bezier(.2,.9,.3,1);
+      border:4px solid rgba(255,255,255,0.03);
+    }
+    .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(1.05)}
+    .portrait:before{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent, rgba(0,0,0,0.45));
+    }
+    .stats{display:flex;gap:12px;position:absolute;left:22px;bottom:-34px;z-index:6}
+    .stat{background:#0f0f0f;padding:18px 22px;border-radius:12px;min-width:100px;text-align:center;border:1px solid rgba(255,255,255,0.03)}
+    .stat .num{font-size:28px;font-weight:900;color:var(--accent)}
+    .stat .label{font-size:12px;color:var(--muted);margin-top:6px}
+
+    /* =========================
+       Sections
+       ========================= */
+    section{padding:90px 40px}
+    .container{max-width:var(--maxw);margin:0 auto}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .skill{
+      background:linear-gradient(180deg,var(--card),#0f0f0f);
+      padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+      display:flex;align-items:center;gap:16px;transition:transform .26s, box-shadow .26s;
+    }
+    .skill:hover{transform:translateY(-10px);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+    .skill .icon{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#000;font-weight:900;font-size:20px}
+    .skill h4{font-weight:700}
+    .skill p{color:var(--muted);font-size:13px;margin-top:6px}
+
+    /* Portfolio grid */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);
+      transition:transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .45s;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.4));
+    }
+    .card:hover{transform:translateY(-14px);box-shadow:0 40px 80px rgba(0,0,0,0.7)}
+    .card .thumb{height:220px;overflow:hidden}
+    .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+    .card:hover .thumb img{transform:scale(1.08)}
+    .card .meta{padding:18px}
+    .card .meta h3{font-size:18px}
+    .card .meta p{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* Video Gallery */
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .video-tile{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .video-tile .thumb{height:200px;background-size:cover;background-position:center}
+    .play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.06)}
+    .play-btn:after{content:"▶";color:var(--accent);font-weight:900;font-size:20px}
+
+    /* Achievements counters */
+    .counters{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap}
+    .counter{background:linear-gradient(180deg,#0f0f0f,#0b0b0b);padding:22px 28px;border-radius:12px;text-align:center;border:1px solid rgba(255,255,255,0.03)}
+    .counter .n{font-size:34px;font-weight:900;color:var(--accent)}
+    .counter .t{color:var(--muted);margin-top:6px;font-size:13px}
+
+    /* Resume timeline */
+    .timeline{display:flex;flex-direction:column;gap:18px}
+    .time-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35));padding:18px;border-radius:12px;border-left:4px solid var(--accent);display:flex;gap:16px;align-items:flex-start}
+    .time-card .meta{min-width:120px;color:var(--muted);font-size:13px}
+    .time-card h4{font-size:16px;margin-bottom:6px}
+    .time-card p{color:var(--muted);font-size:14px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:start}
+    .form{background:var(--card);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .form label{font-size:13px;color:var(--muted);display:block;margin-bottom:8px}
+    .form input,.form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;margin-bottom:12px;font-size:14px}
+    .form button{background:var(--accent);border:0;padding:12px 16px;border-radius:10px;font-weight:700;color:#000;cursor:pointer}
+
+    /* Footer */
+    footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid rgba(255,255,255,0.02);margin-top:20px}
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr 420px;padding:100px 28px}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+      .video-grid{grid-template-columns:repeat(2,1fr)}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:780px){
+      header{padding:12px 18px}
+      .hero{grid-template-columns:1fr;padding:120px 20px 60px}
+      h1{font-size:40px}
+      .hero-right{display:none}
+      .portfolio-grid,.video-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .portrait{width:320px;height:420px}
+    }
+
+    /* =========================
+       Micro interactions & animations
+       ========================= */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .8s cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:none}
+    .typewriter{
+      display:inline-block;
+      border-right:3px solid rgba(255,255,255,0.12);
+      padding-right:6px;margin-left:8px;font-weight:700;color:var(--accent)
+    }
+    /* small helper */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="logo-ico">YG</div>
+      <div>Yash Giri</div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#videos">Videos</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="cta" href="#contact">Hire Me</a>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home" aria-label="hero">
+      <div class="hero-left">
+        <div class="eyebrow">VIDEO EDITOR • STORYTELLER</div>
+        <h1>Let's <span class="type">Make</span> Your Videos <span style="color:var(--accent)">Unforgettable</span></h1>
+        <p class="lead">I'm <strong>Yash Giri</strong>, a passionate video editor who transforms raw footage into cinematic stories using CapCut, VN Editor, Filmora, After Effects and modern editing workflows. I build attention-grabbing reels, ads, music videos and event highlights that convert and engage.</p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#portfolio">View Portfolio</a>
+          <a class="btn-ghost" href="#videos">Watch Videos</a>
+        </div>
+
+        <!-- Achievements counters -->
+        <div style="margin-top:28px" class="reveal" id="counters-wrapper">
+          <div class="counters">
+            <div class="counter">
+              <div class="n" data-target="8">0</div>
+              <div class="t">Years Experience</div>
+            </div>
+            <div class="counter">
+              <div class="n" data-target="520">0</div>
+              <div class="t">Projects Done</div>
+            </div>
+            <div class="counter">
+              <div class="n" data-target="15">0</div>
+              <div class="t">Awards</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;align-items:center;position:relative">
+        <div class="hero-card reveal" id="hero-card">
+          <div class="portrait" id="portrait">
+            <!-- Use your real portrait image here -->
+            <img src="yash/1.jpg" alt="Yash Giri portrait">
+          </div>
+
+          <div style="height:28px"></div>
+
+          <div style="display:flex;gap:12px;align-items:center;justify-content:center">
+            <div style="text-align:center">
+              <div style="font-weight:900;font-size:20px">Yash Giri</div>
+              <div class="muted" style="font-size:13px">Freelance Video Editor</div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats" style="position:relative">
+            <div class="stat">
+              <div class="num">8+</div>
+              <div class="label">Years</div>
+            </div>
+            <div class="stat">
+              <div class="num">520+</div>
+              <div class="label">Projects</div>
+            </div>
+            <div class="stat">
+              <div class="num">15</div>
+              <div class="label">Awards</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="container">
+      <h2 style="color:var(--accent);font-weight:900;margin-bottom:18px">Skills & Tools</h2>
+      <div class="skills-grid">
+        <div class="skill reveal">
+          <div class="icon">C</div>
+          <div>
+            <h4>CapCut</h4>
+            <p>Short-form edits, trending templates, fast cuts and transitions.</p>
+          </div>
+        </div>
+        <div class="skill reveal">
+          <div class="icon">V</div>
+          <div>
+            <h4>VN Editor</h4>
+            <p>Mobile-first reels, story pacing, color correction & grading.</p>
+          </div>
+        </div>
+        <div class="skill reveal">
+          <div class="icon">F</div>
+          <div>
+            <h4>Filmora</h4>
+            <p>Smooth transitions, motion graphics & client-ready exports.</p>
+          </div>
+        </div>
+
+        <div class="skill reveal">
+          <div class="icon">Ae</div>
+          <div>
+            <h4>After Effects</h4>
+            <p>Advanced motion design, compositing, and text animations.</p>
+          </div>
+        </div>
+        <div class="skill reveal">
+          <div class="icon">Pr</div>
+          <div>
+            <h4>Premiere Pro</h4>
+            <p>Timeline workflows, multicam editing and mastering deliverables.</p>
+          </div>
+        </div>
+        <div class="skill reveal">
+          <div class="icon">Cinematic</div>
+          <div>
+            <h4>Cinematic Editing</h4>
+            <p>Story-focused edits, color grading, soundtrack & pacing expertise.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="container">
+      <h2 style="color:var(--accent);font-weight:900;margin-bottom:18px">Selected Work</h2>
+      <div class="portfolio-grid">
+        <div class="card reveal">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1400&q=80" alt=""></div>
+          <div class="meta">
+            <h3>Music Video — "Eclipse"</h3>
+            <p class="muted">Full cinematic treatment — color grade, VFX touch-ups, rhythmic cuts.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?auto=format&fit=crop&w=1400&q=80" alt=""></div>
+          <div class="meta">
+            <h3>Brand Ad — "Glow Labs"</h3>
+            <p class="muted">Product storytelling, motion graphics, and quick-cut editing for social.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80" alt=""></div>
+          <div class="meta">
+            <h3>Event Reel — "City Fest"</h3>
+            <p class="muted">Highlight reel with dynamic pacing and audio-driven cuts.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1400&q=80" alt=""></div>
+          <div class="meta">
+            <h3>Travel Reel — "Wanderlust"</h3>
+            <p class="muted">Short-form edits optimized for Instagram & YouTube Shorts.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1400&q=80" alt=""></div>
+          <div class="meta">
+            <h3>Social Campaign — "Urban Life"</h3>
+            <p class="muted">Branded assets and vertical-first edits.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1541456690-9a6a5b0d94af?auto=format&fit=crop&w=1400&q=80" alt=""></div>
+          <div class="meta">
+            <h3>Short Film Cut — "Home"</h3>
+            <p class="muted">Narrative edit and fine-tuned sound design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO GALLERY -->
+    <section id="videos" class="container">
+      <h2 style="color:var(--accent);font-weight:900;margin-bottom:18px">Video Gallery</h2>
+      <div class="video-grid">
+        <div class="video-tile reveal" data-youtube="https://www.youtube.com/embed/dQw4w9WgXcQ">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80')"></div>
+          <div class="play-btn"></div>
+          <div style="padding:12px;color:var(--muted)">Music Video — 3:42</div>
+        </div>
+
+        <div class="video-tile reveal" data-youtube="https://www.youtube.com/embed/ysz5S6PUM-U">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1400&q=80')"></div>
+          <div class="play-btn"></div>
+          <div style="padding:12px;color:var(--muted)">Travel Reel — 0:58</div>
+        </div>
+
+        <div class="video-tile reveal" data-youtube="https://www.youtube.com/embed/ScMzIvxBSi4">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80')"></div>
+          <div class="play-btn"></div>
+          <div style="padding:12px;color:var(--muted)">Brand Edit — 0:45</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="container">
+      <h2 style="color:var(--accent);font-weight:900;margin-bottom:18px">Resume & Experience</h2>
+
+      <div style="display:flex;gap:28px;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px">
+          <div class="timeline">
+            <div class="time-card reveal">
+              <div class="meta">2022 — Present</div>
+              <div>
+                <h4>Senior Video Editor — Freelance</h4>
+                <p>Lead editor for music videos, brand campaigns and social-first content. Managed projects end-to-end — storyboarding, editing, color, and final delivery.</p>
+              </div>
+            </div>
+
+            <div class="time-card reveal">
+              <div class="meta">2018 — 2022</div>
+              <div>
+                <h4>Video Editor — Creative Studio</h4>
+                <p>Worked on client campaigns including ads, event films, and short narrative projects. Built fast workflows and templates for repeatable deliverables.</p>
+              </div>
+            </div>
+
+            <div class="time-card reveal">
+              <div class="meta">2016 — 2018</div>
+              <div>
+                <h4>Assistant Editor — Media House</h4>
+                <p>Assistant editing, logging footage, rough cuts, and audio sync. Gained deep understanding of pacing and story structure.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="width:360px">
+          <div style="background:linear-gradient(180deg,#0f0f0f,#0b0b0b);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+            <h3 style="margin-bottom:8px">Achievements</h3>
+            <ul style="color:var(--muted);list-style:none;padding-left:0;margin-top:8px">
+              <li>• Winner — Best Short Video (2021)</li>
+              <li>• Featured Editor — Trending Reels 2023</li>
+              <li>• 500+ Projects for brands & creators</li>
+              <li>• Expert in mobile-first vertical editing</li>
+            </ul>
+
+            <div style="margin-top:14px">
+              <a class="btn-primary" href="#contact">Download Resume (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container">
+      <h2 style="color:var(--accent);font-weight:900;margin-bottom:18px">Contact & Bookings</h2>
+      <div class="contact-grid">
+        <div class="form reveal">
+          <form id="contactForm">
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your name">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project, deadline & budget"></textarea>
+
+            <button type="submit">Send Message</button>
+            <div id="formMsg" style="margin-top:12px;color:var(--muted);font-size:14px"></div>
+          </form>
+        </div>
+
+        <div style="background:linear-gradient(180deg,#0f0f0f,#0b0b0b);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)" class="reveal">
+          <h3>Contact Info</h3>
+          <p class="muted" style="margin:10px 0">Email: <a href="mailto:yashgiri.edit@gmail.com">yashgiri.edit@gmail.com</a></p>
+          <p class="muted" style="margin:10px 0">Phone: <a href="tel:+919990000000">+91 99900 00000</a></p>
+          <p class="muted" style="margin:10px 0">Location: India</p>
+
+          <div style="margin-top:18px">
+            <a class="btn-ghost" href="#" style="display:inline-block">Instagram</a>
+            <a class="btn-ghost" href="#" style="display:inline-block;margin-left:8px">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Yash Giri — Video Editor • Made with passion & perfect cuts.
+  </footer>
+
+  <!-- Modal for video playback -->
+  <div id="videoModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1400;background:rgba(0,0,0,0.75)">
+    <div style="width:90%;max-width:980px;background:#000;border-radius:14px;overflow:hidden;position:relative">
+      <button id="closeModal" style="position:absolute;right:12px;top:12px;background:rgba(255,255,255,0.06);border:0;padding:8px 10px;border-radius:8px;color:#fff;z-index:20">Close</button>
+      <iframe id="videoFrame" width="100%" height="560" src="" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // Basic DOM helpers
+    // =========================
+    const $ = s => document.querySelector(s);
+    const $$ = s => Array.from(document.querySelectorAll(s));
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = a.getAttribute('href');
+        if(target && target.length>1){
+          e.preventDefault();
+          const el = document.querySelector(target);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Reveal on scroll using IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          obs.unobserve(entry.target);
+        }
+      })
+    }, {threshold:0.15});
+    revealEls.forEach(e=>obs.observe(e));
+
+    // Counters animation
+    function animateCounter(el, target, duration=1400){
+      let start = 0;
+      const startTime = performance.now();
+      function step(now){
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        el.textContent = Math.floor(progress * target);
+        if(progress < 1) requestAnimationFrame(step);
+        else el.textContent = target + (target>=100?'+':'');
+      }
+      requestAnimationFrame(step);
+    }
+    // Trigger counters when visible
+    const countersWrapper = document.getElementById('counters-wrapper');
+    if(countersWrapper){
+      const cobs = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){
+            $$('[data-target]').forEach(el => {
+              const t = parseInt(el.getAttribute('data-target'));
+              animateCounter(el, t);
+            });
+            cobs.disconnect();
+          }
+        });
+      }, {threshold:0.3});
+      cobs.observe(countersWrapper);
+    }
+
+    // Parallax portrait float on mouse move
+    const portrait = document.getElementById('portrait');
+    if(portrait){
+      document.querySelector('.hero').addEventListener('mousemove', (e)=>{
+        const {left,top,width,height} = portrait.getBoundingClientRect();
+        const cx = left + width/2; const cy = top + height/2;
+        const dx = (e.clientX - cx)/30; const dy = (e.clientY - cy)/30;
+        portrait.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      });
+      document.querySelector('.hero').addEventListener('mouseleave', ()=> portrait.style.transform = 'translate3d(0,0,0)');
+    }
+
+    // Video gallery modal
+    const videoTiles = document.querySelectorAll('.video-tile');
+    const modal = document.getElementById('videoModal');
+    const frame = document.getElementById('videoFrame');
+    const closeModal = document.getElementById('closeModal');
+
+    videoTiles.forEach(tile=>{
+      tile.addEventListener('click', ()=>{
+        const src = tile.getAttribute('data-youtube');
+        if(src){
+          frame.src = src + '?autoplay=1&rel=0';
+          modal.style.display = 'flex';
+        }
+      });
+    });
+
+    closeModal.addEventListener('click', ()=> {
+      frame.src = '';
+      modal.style.display = 'none';
+    });
+
+    // Close modal on ESC
+    window.addEventListener('keydown', (e)=> {
+      if(e.key === 'Escape'){
+        frame.src = '';
+        modal.style.display = 'none';
+      }
+    });
+
+    // Tiny form handling (front-end only)
+    const contactForm = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = contactForm.name.value.trim();
+      const email = contactForm.email.value.trim();
+      const msg = contactForm.message.value.trim();
+      if(!name || !email || !msg) { formMsg.textContent = 'Please fill all fields.'; return; }
+      // Simulate send
+      formMsg.style.color = 'var(--muted)';
+      formMsg.textContent = 'Sending...';
+      setTimeout(()=>{
+        formMsg.style.color = 'var(--accent)';
+        formMsg.textContent = 'Message sent! I will contact you within 24 hours.';
+        contactForm.reset();
+      }, 900);
+    });
+
+    // Tiny typewriter accent effect for "type" span (cycles words)
+    (function typeLoop(){
+      const el = document.querySelector('.type');
+      if(!el) return;
+      const words = ['Make','Edit','Craft','Elevate'];
+      let i=0, j=0, forward=true;
+      function tick(){
+        el.textContent = words[i].slice(0, j);
+        if(forward){ j++; if(j>words[i].length){ forward=false; setTimeout(tick,700); return } }
+        else { j--; if(j<0){ forward=true; i=(i+1)%words.length; setTimeout(tick,200); return } }
+        setTimeout(tick,120);
+      }
+      tick();
+    })();
+
+    // Make reveal elements visible on load if already near viewport
+    window.addEventListener('load', ()=> {
+      revealEls.forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 80) el.classList.add('show');
+      });
+    });
+  </script>
+</body>
+</html>
